@@ -3,50 +3,50 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
-    <meta name="generator" content="Hugo 0.170.1">
+    <meta name="generator" content="Hugo 0.167.0">
     <meta name="generator" content="Relearn 9.0.3+9bc97fdf9eaf3af61af9bcc11db2e010de83af95">
     <meta name="description" content="博客的搭建 1、本地创建博客 1.1、根据文档进行本地搭建 通过参考文档的Introduction &gt; Getting Started章节，博客就在本地跑起来了。
-1.2、个性化定制 1.2.1、修改hugo.toml配置文件 ​ hugo.toml配置文件 1baseURL = &#39;https://example.org/&#39; 2languageCode = &#39;zh-CN&#39; 3title = &#39;暮鼓晨钟&#39; 4 5theme = &#39;hugo-theme-relearn&#39; 6 7[params] 8 disableLandingPageButton = true # hide the Home button on the left menu 9 collapsibleMenu = true # 左侧目录树有下层子目录时，显示提示箭头 10 alwaysopen = false # 左侧目录树有下层子目录时，查看其中一个文档，其他文档自动收起来 11 showVisitedLinks = true # 对历史浏览做标记 12 # themeVariant = [&#39;relearn-light&#39;, &#39;relearn-dark&#39;, &#39;Learn&#39;] # 左下侧显示界面日夜模式切换 13 14 highlightWrap = false # 代码行内字符较多，是否触发换行 15 mermaidZoom = true # 流程图外部框 16 math = true 17 externalLinkTarget = &#39;_blank&#39; # 在新标签页中打开所有外部链接 18#################################### 19# logo图片 20 [params.logo] 21 direction = &#39;row&#39; 22 src = &#39;/images/logo.png&#39; 23 24#################################### 25# 页面颜色模式 26 [[params.themeVariant]] 27 identifier = &#39;relearn-light&#39; 28 name = &#39;浅色模式&#39; 29 [[params.themeVariant]] 30 identifier = &#39;relearn-dark&#39; 31 name = &#39;暗色模式&#39; 32 [[params.themeVariant]] 33 identifier = &#39;learn&#39; 34 name = &#39;浅紫模式&#39; 35 36 37#################################### 38# 搜索框配置 39# [params.search] 40# disable = false 41# [params.search.index] 42# disable = false 43# [params.search.page] 44# disable = false 45# 支持中文搜索 46 [params.search] 47 [params.search.adapter] 48 [params.search.adapter.params] 49 additionalContentLanguage = [&#39;zh&#39;] 50#################################### 51 52[markup] 53 [markup.goldmark] 54 [markup.goldmark.renderer] 55 unsafe = true 56 [markup.goldmark.parser] 57 [markup.goldmark.parser.attribute] 58 block = true 59 [markup.asciidocExt] 60 extensions = [&#39;asciidoctor-html5s&#39;, &#39;asciidoctor-diagram&#39;] 61 workingFolderCurrent = true 62 [markup.highlight] 63 lineNumbersInTable = false # 代码换行时，行号显示是否随换行一起 64 lineNos = true # 代码块行号 65 [markup.tableOfContents] 66 startLevel = 2 67 endLevel = 4 68 69############################################################### 70# 页面右上角可以显示的按钮：打印，markdown查看文档，查看文档源码 71[outputs] 72# home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 73# page = [&#39;html&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 74# section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 75 home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 76 page = [&#39;html&#39;, &#39;print&#39;] 77 section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 78 79 80############################################################### 81# 标签类别配置 开始 82[taxonomies] 83 category = &#39;categories&#39; 84 tag = &#39;tags&#39; 85 86[menu] 87 [[menu.shortcuts]] 88 name = &#39;&lt;i class=&#34;fa-solid fa-tags&#34;&gt;&lt;/i&gt; 标签&#39; 89 url = &#39;/tags/&#39; 90 weight = 1 91 [[menu.shortcuts]] 92 name = &#39;&lt;i class=&#34;fa-solid fa-layer-group&#34;&gt;&lt;/i&gt; 类别&#39; 93 url = &#39;/categories/&#39; 94 weight = 2 95 [[menu.shortcuts]] 96 name = &#39;&lt;i class=&#34;fa-solid fa-circle-question&#34;&gt;&lt;/i&gt; 关于&#39; 97 url = &#39;/about/&#39; 98 weight = 3 99# 标签类别配置 结束 100############################################################### 1.2.2、修改logo区背景颜色 将hugo-theme-relearn主题下的assets\css\theme-relearn-dark.css和assets\css\theme-relearn-light.css文件拷贝到博客主目录的assets\css目录下，并做以下修改。">
+1.2、个性化定制 1.2.1、修改hugo.toml配置文件 ​ hugo.toml配置文件 1baseURL = &#39;https://example.org/&#39; 2Locale = &#39;zh-CN&#39; 3title = &#39;暮鼓晨钟&#39; 4 5theme = &#39;hugo-theme-relearn&#39; 6 7[params] 8 disableLandingPageButton = true # hide the Home button on the left menu 9 collapsibleMenu = true # 左侧目录树有下层子目录时，显示提示箭头 10 alwaysopen = false # 左侧目录树有下层子目录时，查看其中一个文档，其他文档自动收起来 11 showVisitedLinks = true # 对历史浏览做标记 12 # themeVariant = [&#39;relearn-light&#39;, &#39;relearn-dark&#39;, &#39;Learn&#39;] # 左下侧显示界面日夜模式切换 13 14 highlightWrap = false # 代码行内字符较多，是否触发换行 15 mermaidZoom = true # 流程图外部框 16 math = true 17 externalLinkTarget = &#39;_blank&#39; # 在新标签页中打开所有外部链接 18#################################### 19# logo图片 20 [params.logo] 21 direction = &#39;row&#39; 22 src = &#39;/images/logo.png&#39; 23 24#################################### 25# 页面颜色模式 26 [[params.themeVariant]] 27 identifier = &#39;relearn-light&#39; 28 name = &#39;浅色模式&#39; 29 [[params.themeVariant]] 30 identifier = &#39;relearn-dark&#39; 31 name = &#39;暗色模式&#39; 32 [[params.themeVariant]] 33 identifier = &#39;learn&#39; 34 name = &#39;浅紫模式&#39; 35 36 37#################################### 38# 搜索框配置 39# [params.search] 40# disable = false 41# [params.search.index] 42# disable = false 43# [params.search.page] 44# disable = false 45# 支持中文搜索 46 [params.search] 47 [params.search.adapter] 48 [params.search.adapter.params] 49 additionalContentLanguage = [&#39;zh&#39;] 50#################################### 51 52[markup] 53 [markup.goldmark] 54 [markup.goldmark.renderer] 55 unsafe = true 56 [markup.goldmark.parser] 57 [markup.goldmark.parser.attribute] 58 block = true 59 [markup.asciidocExt] 60 extensions = [&#39;asciidoctor-html5s&#39;, &#39;asciidoctor-diagram&#39;] 61 workingFolderCurrent = true 62 [markup.highlight] 63 lineNumbersInTable = false # 代码换行时，行号显示是否随换行一起 64 lineNos = true # 代码块行号 65 [markup.tableOfContents] 66 startLevel = 2 67 endLevel = 4 68 69############################################################### 70# 页面右上角可以显示的按钮：打印，markdown查看文档，查看文档源码 71[outputs] 72# home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 73# page = [&#39;html&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 74# section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 75 home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 76 page = [&#39;html&#39;, &#39;print&#39;] 77 section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 78 79 80############################################################### 81# 标签类别配置 开始 82[taxonomies] 83 category = &#39;categories&#39; 84 tag = &#39;tags&#39; 85 86[menu] 87 [[menu.shortcuts]] 88 name = &#39;&lt;i class=&#34;fa-solid fa-tags&#34;&gt;&lt;/i&gt; 标签&#39; 89 url = &#39;/tags/&#39; 90 weight = 1 91 [[menu.shortcuts]] 92 name = &#39;&lt;i class=&#34;fa-solid fa-layer-group&#34;&gt;&lt;/i&gt; 类别&#39; 93 url = &#39;/categories/&#39; 94 weight = 2 95 [[menu.shortcuts]] 96 name = &#39;&lt;i class=&#34;fa-solid fa-circle-question&#34;&gt;&lt;/i&gt; 关于&#39; 97 url = &#39;/about/&#39; 98 weight = 3 99# 标签类别配置 结束 100############################################################### 1.2.2、修改logo区背景颜色 将hugo-theme-relearn主题下的assets\css\theme-relearn-dark.css和assets\css\theme-relearn-light.css文件拷贝到博客主目录的assets\css目录下，并做以下修改。">
     <meta name="author" content="">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="关于 :: 暮鼓晨钟">
     <meta name="twitter:description" content="博客的搭建 1、本地创建博客 1.1、根据文档进行本地搭建 通过参考文档的Introduction &gt; Getting Started章节，博客就在本地跑起来了。
-1.2、个性化定制 1.2.1、修改hugo.toml配置文件 ​ hugo.toml配置文件 1baseURL = &#39;https://example.org/&#39; 2languageCode = &#39;zh-CN&#39; 3title = &#39;暮鼓晨钟&#39; 4 5theme = &#39;hugo-theme-relearn&#39; 6 7[params] 8 disableLandingPageButton = true # hide the Home button on the left menu 9 collapsibleMenu = true # 左侧目录树有下层子目录时，显示提示箭头 10 alwaysopen = false # 左侧目录树有下层子目录时，查看其中一个文档，其他文档自动收起来 11 showVisitedLinks = true # 对历史浏览做标记 12 # themeVariant = [&#39;relearn-light&#39;, &#39;relearn-dark&#39;, &#39;Learn&#39;] # 左下侧显示界面日夜模式切换 13 14 highlightWrap = false # 代码行内字符较多，是否触发换行 15 mermaidZoom = true # 流程图外部框 16 math = true 17 externalLinkTarget = &#39;_blank&#39; # 在新标签页中打开所有外部链接 18#################################### 19# logo图片 20 [params.logo] 21 direction = &#39;row&#39; 22 src = &#39;/images/logo.png&#39; 23 24#################################### 25# 页面颜色模式 26 [[params.themeVariant]] 27 identifier = &#39;relearn-light&#39; 28 name = &#39;浅色模式&#39; 29 [[params.themeVariant]] 30 identifier = &#39;relearn-dark&#39; 31 name = &#39;暗色模式&#39; 32 [[params.themeVariant]] 33 identifier = &#39;learn&#39; 34 name = &#39;浅紫模式&#39; 35 36 37#################################### 38# 搜索框配置 39# [params.search] 40# disable = false 41# [params.search.index] 42# disable = false 43# [params.search.page] 44# disable = false 45# 支持中文搜索 46 [params.search] 47 [params.search.adapter] 48 [params.search.adapter.params] 49 additionalContentLanguage = [&#39;zh&#39;] 50#################################### 51 52[markup] 53 [markup.goldmark] 54 [markup.goldmark.renderer] 55 unsafe = true 56 [markup.goldmark.parser] 57 [markup.goldmark.parser.attribute] 58 block = true 59 [markup.asciidocExt] 60 extensions = [&#39;asciidoctor-html5s&#39;, &#39;asciidoctor-diagram&#39;] 61 workingFolderCurrent = true 62 [markup.highlight] 63 lineNumbersInTable = false # 代码换行时，行号显示是否随换行一起 64 lineNos = true # 代码块行号 65 [markup.tableOfContents] 66 startLevel = 2 67 endLevel = 4 68 69############################################################### 70# 页面右上角可以显示的按钮：打印，markdown查看文档，查看文档源码 71[outputs] 72# home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 73# page = [&#39;html&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 74# section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 75 home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 76 page = [&#39;html&#39;, &#39;print&#39;] 77 section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 78 79 80############################################################### 81# 标签类别配置 开始 82[taxonomies] 83 category = &#39;categories&#39; 84 tag = &#39;tags&#39; 85 86[menu] 87 [[menu.shortcuts]] 88 name = &#39;&lt;i class=&#34;fa-solid fa-tags&#34;&gt;&lt;/i&gt; 标签&#39; 89 url = &#39;/tags/&#39; 90 weight = 1 91 [[menu.shortcuts]] 92 name = &#39;&lt;i class=&#34;fa-solid fa-layer-group&#34;&gt;&lt;/i&gt; 类别&#39; 93 url = &#39;/categories/&#39; 94 weight = 2 95 [[menu.shortcuts]] 96 name = &#39;&lt;i class=&#34;fa-solid fa-circle-question&#34;&gt;&lt;/i&gt; 关于&#39; 97 url = &#39;/about/&#39; 98 weight = 3 99# 标签类别配置 结束 100############################################################### 1.2.2、修改logo区背景颜色 将hugo-theme-relearn主题下的assets\css\theme-relearn-dark.css和assets\css\theme-relearn-light.css文件拷贝到博客主目录的assets\css目录下，并做以下修改。">
+1.2、个性化定制 1.2.1、修改hugo.toml配置文件 ​ hugo.toml配置文件 1baseURL = &#39;https://example.org/&#39; 2Locale = &#39;zh-CN&#39; 3title = &#39;暮鼓晨钟&#39; 4 5theme = &#39;hugo-theme-relearn&#39; 6 7[params] 8 disableLandingPageButton = true # hide the Home button on the left menu 9 collapsibleMenu = true # 左侧目录树有下层子目录时，显示提示箭头 10 alwaysopen = false # 左侧目录树有下层子目录时，查看其中一个文档，其他文档自动收起来 11 showVisitedLinks = true # 对历史浏览做标记 12 # themeVariant = [&#39;relearn-light&#39;, &#39;relearn-dark&#39;, &#39;Learn&#39;] # 左下侧显示界面日夜模式切换 13 14 highlightWrap = false # 代码行内字符较多，是否触发换行 15 mermaidZoom = true # 流程图外部框 16 math = true 17 externalLinkTarget = &#39;_blank&#39; # 在新标签页中打开所有外部链接 18#################################### 19# logo图片 20 [params.logo] 21 direction = &#39;row&#39; 22 src = &#39;/images/logo.png&#39; 23 24#################################### 25# 页面颜色模式 26 [[params.themeVariant]] 27 identifier = &#39;relearn-light&#39; 28 name = &#39;浅色模式&#39; 29 [[params.themeVariant]] 30 identifier = &#39;relearn-dark&#39; 31 name = &#39;暗色模式&#39; 32 [[params.themeVariant]] 33 identifier = &#39;learn&#39; 34 name = &#39;浅紫模式&#39; 35 36 37#################################### 38# 搜索框配置 39# [params.search] 40# disable = false 41# [params.search.index] 42# disable = false 43# [params.search.page] 44# disable = false 45# 支持中文搜索 46 [params.search] 47 [params.search.adapter] 48 [params.search.adapter.params] 49 additionalContentLanguage = [&#39;zh&#39;] 50#################################### 51 52[markup] 53 [markup.goldmark] 54 [markup.goldmark.renderer] 55 unsafe = true 56 [markup.goldmark.parser] 57 [markup.goldmark.parser.attribute] 58 block = true 59 [markup.asciidocExt] 60 extensions = [&#39;asciidoctor-html5s&#39;, &#39;asciidoctor-diagram&#39;] 61 workingFolderCurrent = true 62 [markup.highlight] 63 lineNumbersInTable = false # 代码换行时，行号显示是否随换行一起 64 lineNos = true # 代码块行号 65 [markup.tableOfContents] 66 startLevel = 2 67 endLevel = 4 68 69############################################################### 70# 页面右上角可以显示的按钮：打印，markdown查看文档，查看文档源码 71[outputs] 72# home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 73# page = [&#39;html&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 74# section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 75 home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 76 page = [&#39;html&#39;, &#39;print&#39;] 77 section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 78 79 80############################################################### 81# 标签类别配置 开始 82[taxonomies] 83 category = &#39;categories&#39; 84 tag = &#39;tags&#39; 85 86[menu] 87 [[menu.shortcuts]] 88 name = &#39;&lt;i class=&#34;fa-solid fa-tags&#34;&gt;&lt;/i&gt; 标签&#39; 89 url = &#39;/tags/&#39; 90 weight = 1 91 [[menu.shortcuts]] 92 name = &#39;&lt;i class=&#34;fa-solid fa-layer-group&#34;&gt;&lt;/i&gt; 类别&#39; 93 url = &#39;/categories/&#39; 94 weight = 2 95 [[menu.shortcuts]] 96 name = &#39;&lt;i class=&#34;fa-solid fa-circle-question&#34;&gt;&lt;/i&gt; 关于&#39; 97 url = &#39;/about/&#39; 98 weight = 3 99# 标签类别配置 结束 100############################################################### 1.2.2、修改logo区背景颜色 将hugo-theme-relearn主题下的assets\css\theme-relearn-dark.css和assets\css\theme-relearn-light.css文件拷贝到博客主目录的assets\css目录下，并做以下修改。">
     <meta property="og:url" content="https://caijemmy.github.io/about/index.html">
     <meta property="og:site_name" content="暮鼓晨钟">
     <meta property="og:title" content="关于 :: 暮鼓晨钟">
     <meta property="og:description" content="博客的搭建 1、本地创建博客 1.1、根据文档进行本地搭建 通过参考文档的Introduction &gt; Getting Started章节，博客就在本地跑起来了。
-1.2、个性化定制 1.2.1、修改hugo.toml配置文件 ​ hugo.toml配置文件 1baseURL = &#39;https://example.org/&#39; 2languageCode = &#39;zh-CN&#39; 3title = &#39;暮鼓晨钟&#39; 4 5theme = &#39;hugo-theme-relearn&#39; 6 7[params] 8 disableLandingPageButton = true # hide the Home button on the left menu 9 collapsibleMenu = true # 左侧目录树有下层子目录时，显示提示箭头 10 alwaysopen = false # 左侧目录树有下层子目录时，查看其中一个文档，其他文档自动收起来 11 showVisitedLinks = true # 对历史浏览做标记 12 # themeVariant = [&#39;relearn-light&#39;, &#39;relearn-dark&#39;, &#39;Learn&#39;] # 左下侧显示界面日夜模式切换 13 14 highlightWrap = false # 代码行内字符较多，是否触发换行 15 mermaidZoom = true # 流程图外部框 16 math = true 17 externalLinkTarget = &#39;_blank&#39; # 在新标签页中打开所有外部链接 18#################################### 19# logo图片 20 [params.logo] 21 direction = &#39;row&#39; 22 src = &#39;/images/logo.png&#39; 23 24#################################### 25# 页面颜色模式 26 [[params.themeVariant]] 27 identifier = &#39;relearn-light&#39; 28 name = &#39;浅色模式&#39; 29 [[params.themeVariant]] 30 identifier = &#39;relearn-dark&#39; 31 name = &#39;暗色模式&#39; 32 [[params.themeVariant]] 33 identifier = &#39;learn&#39; 34 name = &#39;浅紫模式&#39; 35 36 37#################################### 38# 搜索框配置 39# [params.search] 40# disable = false 41# [params.search.index] 42# disable = false 43# [params.search.page] 44# disable = false 45# 支持中文搜索 46 [params.search] 47 [params.search.adapter] 48 [params.search.adapter.params] 49 additionalContentLanguage = [&#39;zh&#39;] 50#################################### 51 52[markup] 53 [markup.goldmark] 54 [markup.goldmark.renderer] 55 unsafe = true 56 [markup.goldmark.parser] 57 [markup.goldmark.parser.attribute] 58 block = true 59 [markup.asciidocExt] 60 extensions = [&#39;asciidoctor-html5s&#39;, &#39;asciidoctor-diagram&#39;] 61 workingFolderCurrent = true 62 [markup.highlight] 63 lineNumbersInTable = false # 代码换行时，行号显示是否随换行一起 64 lineNos = true # 代码块行号 65 [markup.tableOfContents] 66 startLevel = 2 67 endLevel = 4 68 69############################################################### 70# 页面右上角可以显示的按钮：打印，markdown查看文档，查看文档源码 71[outputs] 72# home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 73# page = [&#39;html&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 74# section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 75 home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 76 page = [&#39;html&#39;, &#39;print&#39;] 77 section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 78 79 80############################################################### 81# 标签类别配置 开始 82[taxonomies] 83 category = &#39;categories&#39; 84 tag = &#39;tags&#39; 85 86[menu] 87 [[menu.shortcuts]] 88 name = &#39;&lt;i class=&#34;fa-solid fa-tags&#34;&gt;&lt;/i&gt; 标签&#39; 89 url = &#39;/tags/&#39; 90 weight = 1 91 [[menu.shortcuts]] 92 name = &#39;&lt;i class=&#34;fa-solid fa-layer-group&#34;&gt;&lt;/i&gt; 类别&#39; 93 url = &#39;/categories/&#39; 94 weight = 2 95 [[menu.shortcuts]] 96 name = &#39;&lt;i class=&#34;fa-solid fa-circle-question&#34;&gt;&lt;/i&gt; 关于&#39; 97 url = &#39;/about/&#39; 98 weight = 3 99# 标签类别配置 结束 100############################################################### 1.2.2、修改logo区背景颜色 将hugo-theme-relearn主题下的assets\css\theme-relearn-dark.css和assets\css\theme-relearn-light.css文件拷贝到博客主目录的assets\css目录下，并做以下修改。">
+1.2、个性化定制 1.2.1、修改hugo.toml配置文件 ​ hugo.toml配置文件 1baseURL = &#39;https://example.org/&#39; 2Locale = &#39;zh-CN&#39; 3title = &#39;暮鼓晨钟&#39; 4 5theme = &#39;hugo-theme-relearn&#39; 6 7[params] 8 disableLandingPageButton = true # hide the Home button on the left menu 9 collapsibleMenu = true # 左侧目录树有下层子目录时，显示提示箭头 10 alwaysopen = false # 左侧目录树有下层子目录时，查看其中一个文档，其他文档自动收起来 11 showVisitedLinks = true # 对历史浏览做标记 12 # themeVariant = [&#39;relearn-light&#39;, &#39;relearn-dark&#39;, &#39;Learn&#39;] # 左下侧显示界面日夜模式切换 13 14 highlightWrap = false # 代码行内字符较多，是否触发换行 15 mermaidZoom = true # 流程图外部框 16 math = true 17 externalLinkTarget = &#39;_blank&#39; # 在新标签页中打开所有外部链接 18#################################### 19# logo图片 20 [params.logo] 21 direction = &#39;row&#39; 22 src = &#39;/images/logo.png&#39; 23 24#################################### 25# 页面颜色模式 26 [[params.themeVariant]] 27 identifier = &#39;relearn-light&#39; 28 name = &#39;浅色模式&#39; 29 [[params.themeVariant]] 30 identifier = &#39;relearn-dark&#39; 31 name = &#39;暗色模式&#39; 32 [[params.themeVariant]] 33 identifier = &#39;learn&#39; 34 name = &#39;浅紫模式&#39; 35 36 37#################################### 38# 搜索框配置 39# [params.search] 40# disable = false 41# [params.search.index] 42# disable = false 43# [params.search.page] 44# disable = false 45# 支持中文搜索 46 [params.search] 47 [params.search.adapter] 48 [params.search.adapter.params] 49 additionalContentLanguage = [&#39;zh&#39;] 50#################################### 51 52[markup] 53 [markup.goldmark] 54 [markup.goldmark.renderer] 55 unsafe = true 56 [markup.goldmark.parser] 57 [markup.goldmark.parser.attribute] 58 block = true 59 [markup.asciidocExt] 60 extensions = [&#39;asciidoctor-html5s&#39;, &#39;asciidoctor-diagram&#39;] 61 workingFolderCurrent = true 62 [markup.highlight] 63 lineNumbersInTable = false # 代码换行时，行号显示是否随换行一起 64 lineNos = true # 代码块行号 65 [markup.tableOfContents] 66 startLevel = 2 67 endLevel = 4 68 69############################################################### 70# 页面右上角可以显示的按钮：打印，markdown查看文档，查看文档源码 71[outputs] 72# home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 73# page = [&#39;html&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 74# section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 75 home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 76 page = [&#39;html&#39;, &#39;print&#39;] 77 section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 78 79 80############################################################### 81# 标签类别配置 开始 82[taxonomies] 83 category = &#39;categories&#39; 84 tag = &#39;tags&#39; 85 86[menu] 87 [[menu.shortcuts]] 88 name = &#39;&lt;i class=&#34;fa-solid fa-tags&#34;&gt;&lt;/i&gt; 标签&#39; 89 url = &#39;/tags/&#39; 90 weight = 1 91 [[menu.shortcuts]] 92 name = &#39;&lt;i class=&#34;fa-solid fa-layer-group&#34;&gt;&lt;/i&gt; 类别&#39; 93 url = &#39;/categories/&#39; 94 weight = 2 95 [[menu.shortcuts]] 96 name = &#39;&lt;i class=&#34;fa-solid fa-circle-question&#34;&gt;&lt;/i&gt; 关于&#39; 97 url = &#39;/about/&#39; 98 weight = 3 99# 标签类别配置 结束 100############################################################### 1.2.2、修改logo区背景颜色 将hugo-theme-relearn主题下的assets\css\theme-relearn-dark.css和assets\css\theme-relearn-light.css文件拷贝到博客主目录的assets\css目录下，并做以下修改。">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:type" content="article">
     <meta property="article:section" content="暮鼓晨钟">
     <meta itemprop="name" content="关于 :: 暮鼓晨钟">
     <meta itemprop="description" content="博客的搭建 1、本地创建博客 1.1、根据文档进行本地搭建 通过参考文档的Introduction &gt; Getting Started章节，博客就在本地跑起来了。
-1.2、个性化定制 1.2.1、修改hugo.toml配置文件 ​ hugo.toml配置文件 1baseURL = &#39;https://example.org/&#39; 2languageCode = &#39;zh-CN&#39; 3title = &#39;暮鼓晨钟&#39; 4 5theme = &#39;hugo-theme-relearn&#39; 6 7[params] 8 disableLandingPageButton = true # hide the Home button on the left menu 9 collapsibleMenu = true # 左侧目录树有下层子目录时，显示提示箭头 10 alwaysopen = false # 左侧目录树有下层子目录时，查看其中一个文档，其他文档自动收起来 11 showVisitedLinks = true # 对历史浏览做标记 12 # themeVariant = [&#39;relearn-light&#39;, &#39;relearn-dark&#39;, &#39;Learn&#39;] # 左下侧显示界面日夜模式切换 13 14 highlightWrap = false # 代码行内字符较多，是否触发换行 15 mermaidZoom = true # 流程图外部框 16 math = true 17 externalLinkTarget = &#39;_blank&#39; # 在新标签页中打开所有外部链接 18#################################### 19# logo图片 20 [params.logo] 21 direction = &#39;row&#39; 22 src = &#39;/images/logo.png&#39; 23 24#################################### 25# 页面颜色模式 26 [[params.themeVariant]] 27 identifier = &#39;relearn-light&#39; 28 name = &#39;浅色模式&#39; 29 [[params.themeVariant]] 30 identifier = &#39;relearn-dark&#39; 31 name = &#39;暗色模式&#39; 32 [[params.themeVariant]] 33 identifier = &#39;learn&#39; 34 name = &#39;浅紫模式&#39; 35 36 37#################################### 38# 搜索框配置 39# [params.search] 40# disable = false 41# [params.search.index] 42# disable = false 43# [params.search.page] 44# disable = false 45# 支持中文搜索 46 [params.search] 47 [params.search.adapter] 48 [params.search.adapter.params] 49 additionalContentLanguage = [&#39;zh&#39;] 50#################################### 51 52[markup] 53 [markup.goldmark] 54 [markup.goldmark.renderer] 55 unsafe = true 56 [markup.goldmark.parser] 57 [markup.goldmark.parser.attribute] 58 block = true 59 [markup.asciidocExt] 60 extensions = [&#39;asciidoctor-html5s&#39;, &#39;asciidoctor-diagram&#39;] 61 workingFolderCurrent = true 62 [markup.highlight] 63 lineNumbersInTable = false # 代码换行时，行号显示是否随换行一起 64 lineNos = true # 代码块行号 65 [markup.tableOfContents] 66 startLevel = 2 67 endLevel = 4 68 69############################################################### 70# 页面右上角可以显示的按钮：打印，markdown查看文档，查看文档源码 71[outputs] 72# home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 73# page = [&#39;html&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 74# section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 75 home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 76 page = [&#39;html&#39;, &#39;print&#39;] 77 section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 78 79 80############################################################### 81# 标签类别配置 开始 82[taxonomies] 83 category = &#39;categories&#39; 84 tag = &#39;tags&#39; 85 86[menu] 87 [[menu.shortcuts]] 88 name = &#39;&lt;i class=&#34;fa-solid fa-tags&#34;&gt;&lt;/i&gt; 标签&#39; 89 url = &#39;/tags/&#39; 90 weight = 1 91 [[menu.shortcuts]] 92 name = &#39;&lt;i class=&#34;fa-solid fa-layer-group&#34;&gt;&lt;/i&gt; 类别&#39; 93 url = &#39;/categories/&#39; 94 weight = 2 95 [[menu.shortcuts]] 96 name = &#39;&lt;i class=&#34;fa-solid fa-circle-question&#34;&gt;&lt;/i&gt; 关于&#39; 97 url = &#39;/about/&#39; 98 weight = 3 99# 标签类别配置 结束 100############################################################### 1.2.2、修改logo区背景颜色 将hugo-theme-relearn主题下的assets\css\theme-relearn-dark.css和assets\css\theme-relearn-light.css文件拷贝到博客主目录的assets\css目录下，并做以下修改。">
+1.2、个性化定制 1.2.1、修改hugo.toml配置文件 ​ hugo.toml配置文件 1baseURL = &#39;https://example.org/&#39; 2Locale = &#39;zh-CN&#39; 3title = &#39;暮鼓晨钟&#39; 4 5theme = &#39;hugo-theme-relearn&#39; 6 7[params] 8 disableLandingPageButton = true # hide the Home button on the left menu 9 collapsibleMenu = true # 左侧目录树有下层子目录时，显示提示箭头 10 alwaysopen = false # 左侧目录树有下层子目录时，查看其中一个文档，其他文档自动收起来 11 showVisitedLinks = true # 对历史浏览做标记 12 # themeVariant = [&#39;relearn-light&#39;, &#39;relearn-dark&#39;, &#39;Learn&#39;] # 左下侧显示界面日夜模式切换 13 14 highlightWrap = false # 代码行内字符较多，是否触发换行 15 mermaidZoom = true # 流程图外部框 16 math = true 17 externalLinkTarget = &#39;_blank&#39; # 在新标签页中打开所有外部链接 18#################################### 19# logo图片 20 [params.logo] 21 direction = &#39;row&#39; 22 src = &#39;/images/logo.png&#39; 23 24#################################### 25# 页面颜色模式 26 [[params.themeVariant]] 27 identifier = &#39;relearn-light&#39; 28 name = &#39;浅色模式&#39; 29 [[params.themeVariant]] 30 identifier = &#39;relearn-dark&#39; 31 name = &#39;暗色模式&#39; 32 [[params.themeVariant]] 33 identifier = &#39;learn&#39; 34 name = &#39;浅紫模式&#39; 35 36 37#################################### 38# 搜索框配置 39# [params.search] 40# disable = false 41# [params.search.index] 42# disable = false 43# [params.search.page] 44# disable = false 45# 支持中文搜索 46 [params.search] 47 [params.search.adapter] 48 [params.search.adapter.params] 49 additionalContentLanguage = [&#39;zh&#39;] 50#################################### 51 52[markup] 53 [markup.goldmark] 54 [markup.goldmark.renderer] 55 unsafe = true 56 [markup.goldmark.parser] 57 [markup.goldmark.parser.attribute] 58 block = true 59 [markup.asciidocExt] 60 extensions = [&#39;asciidoctor-html5s&#39;, &#39;asciidoctor-diagram&#39;] 61 workingFolderCurrent = true 62 [markup.highlight] 63 lineNumbersInTable = false # 代码换行时，行号显示是否随换行一起 64 lineNos = true # 代码块行号 65 [markup.tableOfContents] 66 startLevel = 2 67 endLevel = 4 68 69############################################################### 70# 页面右上角可以显示的按钮：打印，markdown查看文档，查看文档源码 71[outputs] 72# home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 73# page = [&#39;html&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 74# section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;, &#39;markdown&#39;, &#39;source&#39;] 75 home = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 76 page = [&#39;html&#39;, &#39;print&#39;] 77 section = [&#39;html&#39;, &#39;rss&#39;, &#39;print&#39;] 78 79 80############################################################### 81# 标签类别配置 开始 82[taxonomies] 83 category = &#39;categories&#39; 84 tag = &#39;tags&#39; 85 86[menu] 87 [[menu.shortcuts]] 88 name = &#39;&lt;i class=&#34;fa-solid fa-tags&#34;&gt;&lt;/i&gt; 标签&#39; 89 url = &#39;/tags/&#39; 90 weight = 1 91 [[menu.shortcuts]] 92 name = &#39;&lt;i class=&#34;fa-solid fa-layer-group&#34;&gt;&lt;/i&gt; 类别&#39; 93 url = &#39;/categories/&#39; 94 weight = 2 95 [[menu.shortcuts]] 96 name = &#39;&lt;i class=&#34;fa-solid fa-circle-question&#34;&gt;&lt;/i&gt; 关于&#39; 97 url = &#39;/about/&#39; 98 weight = 3 99# 标签类别配置 结束 100############################################################### 1.2.2、修改logo区背景颜色 将hugo-theme-relearn主题下的assets\css\theme-relearn-dark.css和assets\css\theme-relearn-light.css文件拷贝到博客主目录的assets\css目录下，并做以下修改。">
     <meta itemprop="wordCount" content="911">
     <title>关于 :: 暮鼓晨钟</title>
     <link href="https://caijemmy.github.io/about/index.html" rel="canonical" type="text/html" title="关于 :: 暮鼓晨钟">
-    <link href="/images/favicon.png?1796051391" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1796051391" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796051391" defer></script>
-    <script src="/js/search-lunr.min.js?1796051391" defer></script>
-    <script src="/js/search.min.js?1796051391" defer></script>
+    <link href="/images/favicon.png?1797569302" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797569302" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797569302" defer></script>
+    <script src="/js/search-lunr.min.js?1797569302" defer></script>
+    <script src="/js/search.min.js?1797569302" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1796051391";
+      window.relearn.index_js_url="/searchindex.en.js?1797569302";
     </script>
-    <script src="/js/lunr/lunr.min.js?1796051391" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796051391" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796051391" defer></script>
-    <script src="/js/lunr/lunr.zh.min.js?1796051391" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797569302" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797569302" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797569302" defer></script>
+    <script src="/js/lunr/lunr.zh.min.js?1797569302" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['zh'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1796051391" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796051391" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796051391" rel="stylesheet">
-    <link href="/css/theme.min.css?1796051391" rel="stylesheet">
-    <link href="/css/format-print.min.css?1796051391" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797569302" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797569302" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797569302" rel="stylesheet">
+    <link href="/css/theme.min.css?1797569302" rel="stylesheet">
+    <link href="/css/format-print.min.css?1797569302" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -95,7 +95,7 @@
       window.relearn.initVariant();
       window.relearn.markVariant();
     </script>
-    <link href="/css/custom.css?1796051391" rel="stylesheet">
+    <link href="/css/custom.css?1797569302" rel="stylesheet">
   </head>
   <body class="mobile-support print" data-origin="/about/index.html">
     <div id="R-body" class="default-animation">
@@ -172,29 +172,29 @@
 <h2 id="博客的搭建">博客的搭建<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <h3 id="1本地创建博客">1、本地创建博客<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <h4 id="11根据文档进行本地搭建">1.1、根据文档进行本地搭建<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
-<p>通过<a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external" target="_blank">参考文档</a>的<code>Introduction &gt; Getting Started</code>章节，博客就在本地跑起来了。</p>
+<p>通过<a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">参考文档</a>的<code>Introduction &gt; Getting Started</code>章节，博客就在本地跑起来了。</p>
 <h4 id="12个性化定制">1.2、个性化定制<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
 <h5 id="121修改hugotoml配置文件">1.2.1、修改hugo.toml配置文件<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h5>
-<div class="tab-panel" data-tab-group="R-tabs-304498ea389b7098e95b373dc00432cd">
+<div class="tab-panel" data-tab-group="R-tabs-3da92faeb795924e30f59fc1ddc7bca7">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-a45a616c073aecf4f31ef95ad3b8a8ee" aria-expanded="true"
+      aria-controls="R-tab-id-34ff6bb7935c0c949c6536077ae7e043" aria-expanded="true"
       data-tab-item="R-tab-47b9cd4795a4b851e7a109d647d1e85e"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-304498ea389b7098e95b373dc00432cd','R-tab-47b9cd4795a4b851e7a109d647d1e85e')"
+      onclick="switchTab('R-tabs-3da92faeb795924e30f59fc1ddc7bca7','R-tab-47b9cd4795a4b851e7a109d647d1e85e')"
     >
       <span class="tab-nav-text">hugo.toml配置文件</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-a45a616c073aecf4f31ef95ad3b8a8ee"
+      id="R-tab-id-34ff6bb7935c0c949c6536077ae7e043"
       data-tab-item="R-tab-47b9cd4795a4b851e7a109d647d1e85e"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  1</span><span><span style="color:#a6e22e">baseURL</span> = <span style="color:#e6db74">&#39;https://example.org/&#39;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  2</span><span><span style="color:#a6e22e">languageCode</span> = <span style="color:#e6db74">&#39;zh-CN&#39;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  2</span><span><span style="color:#a6e22e">Locale</span> = <span style="color:#e6db74">&#39;zh-CN&#39;</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  3</span><span><span style="color:#a6e22e">title</span> = <span style="color:#e6db74">&#39;暮鼓晨钟&#39;</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  4</span><span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  5</span><span><span style="color:#a6e22e">theme</span> = <span style="color:#e6db74">&#39;hugo-theme-relearn&#39;</span>
@@ -298,21 +298,21 @@
   </div>
 </div><h5 id="122修改logo区背景颜色">1.2.2、修改logo区背景颜色<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h5>
 <p>将<code>hugo-theme-relearn</code>主题下的<code>assets\css\theme-relearn-dark.css</code>和<code>assets\css\theme-relearn-light.css</code>文件拷贝到博客主目录的<code>assets\css</code>目录下，并做以下修改。</p>
-<div class="tab-panel" data-tab-group="R-tabs-f63ddb166b589396095c6d3005e15ade">
+<div class="tab-panel" data-tab-group="R-tabs-50bf4375dfe91d50af5080be0670c31e">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-fa2f24e24bc68f7dc31a36caebb2b4a2" aria-expanded="true"
+      aria-controls="R-tab-id-ba96807deb0e1de64cd1e6488b521af1" aria-expanded="true"
       data-tab-item="R-tab-a2d26e044c5ba2cebc73e9ae777c5970"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-f63ddb166b589396095c6d3005e15ade','R-tab-a2d26e044c5ba2cebc73e9ae777c5970')"
+      onclick="switchTab('R-tabs-50bf4375dfe91d50af5080be0670c31e','R-tab-a2d26e044c5ba2cebc73e9ae777c5970')"
     >
       <span class="tab-nav-text">修改logo背景样式</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-fa2f24e24bc68f7dc31a36caebb2b4a2"
+      id="R-tab-id-ba96807deb0e1de64cd1e6488b521af1"
       data-tab-item="R-tab-a2d26e044c5ba2cebc73e9ae777c5970"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -337,21 +337,21 @@
 <p>调整代码块样式，使其更美观（代码块和拷贝按钮无错位）。在博客主目录的<code>assets\icons</code>目录下新建<code>custom.css</code>文件，拷贝以下代码到文件并保存。</p>
 </li>
 </ol>
-<div class="tab-panel" data-tab-group="R-tabs-f65c54fd71049cfa7cd0e721554a3eed">
+<div class="tab-panel" data-tab-group="R-tabs-3ee3d7b5f24e8eb78fd8d561d8f3b6f3">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-01f62dc2720d410e9674d7817f1cdadd" aria-expanded="true"
+      aria-controls="R-tab-id-ec9d9e3d5d7ab973467e62646b34d6c4" aria-expanded="true"
       data-tab-item="R-tab-a8a4ea2ec0bd9fcabb898421c60cb601"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-f65c54fd71049cfa7cd0e721554a3eed','R-tab-a8a4ea2ec0bd9fcabb898421c60cb601')"
+      onclick="switchTab('R-tabs-3ee3d7b5f24e8eb78fd8d561d8f3b6f3','R-tab-a8a4ea2ec0bd9fcabb898421c60cb601')"
     >
       <span class="tab-nav-text">custom-footer.html，定义折叠样式，定义展开函数</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-01f62dc2720d410e9674d7817f1cdadd"
+      id="R-tab-id-ec9d9e3d5d7ab973467e62646b34d6c4"
       data-tab-item="R-tab-a8a4ea2ec0bd9fcabb898421c60cb601"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -438,21 +438,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-95d12fe04ca46e4c0663278fc60c4d1e">
+</div><div class="tab-panel" data-tab-group="R-tabs-991055035525e9582a3abe1a2a40f824">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-5ede2c1b76337080f5666802254d069d" aria-expanded="true"
+      aria-controls="R-tab-id-472b214ee043cbf48296939df34b3cdb" aria-expanded="true"
       data-tab-item="R-tab-0c7083a2223c37c587611dfc8ac205d0"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-95d12fe04ca46e4c0663278fc60c4d1e','R-tab-0c7083a2223c37c587611dfc8ac205d0')"
+      onclick="switchTab('R-tabs-991055035525e9582a3abe1a2a40f824','R-tab-0c7083a2223c37c587611dfc8ac205d0')"
     >
       <span class="tab-nav-text">assets\icons\custom.css，调整代码块样式</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-5ede2c1b76337080f5666802254d069d"
+      id="R-tab-id-472b214ee043cbf48296939df34b3cdb"
       data-tab-item="R-tab-0c7083a2223c37c587611dfc8ac205d0"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -494,21 +494,21 @@
 </li>
 </ul>
 <h4 id="22配置gitignore">2.2、配置.gitignore<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
-<div class="tab-panel" data-tab-group="R-tabs-6f5748cda9ceccce5f8cbaa0b6e12ed4">
+<div class="tab-panel" data-tab-group="R-tabs-57f3eceeda59bcf568f184e40515341b">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-7fed624185214d393948f34226ce8bb0" aria-expanded="true"
+      aria-controls="R-tab-id-1b258ed443ee719072cf42d6f148f980" aria-expanded="true"
       data-tab-item="R-tab-9dd333f6fb56c7a924bf285ca42bd0d8"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-6f5748cda9ceccce5f8cbaa0b6e12ed4','R-tab-9dd333f6fb56c7a924bf285ca42bd0d8')"
+      onclick="switchTab('R-tabs-57f3eceeda59bcf568f184e40515341b','R-tab-9dd333f6fb56c7a924bf285ca42bd0d8')"
     >
       <span class="tab-nav-text">提交代码时忽略的文件及目录</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-7fed624185214d393948f34226ce8bb0"
+      id="R-tab-id-1b258ed443ee719072cf42d6f148f980"
       data-tab-item="R-tab-9dd333f6fb56c7a924bf285ca42bd0d8"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -530,21 +530,21 @@
 <li>token配置的名称</li>
 <li>blog分支名称</li>
 </ul>
-<div class="tab-panel" data-tab-group="R-tabs-f8f2e54b97092df299478d50ef2c95b4">
+<div class="tab-panel" data-tab-group="R-tabs-23188fbb245f4cf88bab752ce99b7b2f">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-da32e99b97248895c9140c0ce10aa89e" aria-expanded="true"
+      aria-controls="R-tab-id-6b88ef47e4f202b185f4cdad2dd6726b" aria-expanded="true"
       data-tab-item="R-tab-8b21243e08dee36f3fbd8c1ade649041"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-f8f2e54b97092df299478d50ef2c95b4','R-tab-8b21243e08dee36f3fbd8c1ade649041')"
+      onclick="switchTab('R-tabs-23188fbb245f4cf88bab752ce99b7b2f','R-tab-8b21243e08dee36f3fbd8c1ade649041')"
     >
       <span class="tab-nav-text">workflows配置</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-da32e99b97248895c9140c0ce10aa89e"
+      id="R-tab-id-6b88ef47e4f202b185f4cdad2dd6726b"
       data-tab-item="R-tab-8b21243e08dee36f3fbd8c1ade649041"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -606,10 +606,10 @@
 <hr>
 <ol>
 <li id="fn:1">
-<p><a href="https://letere-gzj.github.io/hugo-stack/p/hugo/custom-stack-theme/#9-%E4%BB%A3%E7%A0%81%E5%9D%97%E8%BF%87%E9%95%BF%E6%8A%98%E5%8F%A0%E5%B1%95%E5%BC%80" rel="external" target="_blank">代码过长参考链接</a>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p><a href="https://letere-gzj.github.io/hugo-stack/p/hugo/custom-stack-theme/#9-%E4%BB%A3%E7%A0%81%E5%9D%97%E8%BF%87%E9%95%BF%E6%8A%98%E5%8F%A0%E5%B1%95%E5%BC%80" rel="external">代码过长参考链接</a>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://fontawesome.com/search?ic=free-collection" rel="external" target="_blank">菜单栏小图标参考链接</a>&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p><a href="https://fontawesome.com/search?ic=free-collection" rel="external">菜单栏小图标参考链接</a>&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
 </div>
@@ -633,9 +633,9 @@
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1796051391"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796051391" defer></script>
-    <script src="/js/theme.min.js?1796051391" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797569302"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797569302" defer></script>
+    <script src="/js/theme.min.js?1797569302" defer></script>
 
 <style>
     .highlight {
