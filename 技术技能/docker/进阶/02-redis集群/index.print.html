@@ -23,27 +23,27 @@
     <title>02 redis集群 :: 暮鼓晨钟</title>
     <link href="https://caijemmy.github.io/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/docker/%E8%BF%9B%E9%98%B6/02-redis%E9%9B%86%E7%BE%A4/index.html" rel="canonical" type="text/html" title="02 redis集群 :: 暮鼓晨钟">
     <link href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/docker/%E8%BF%9B%E9%98%B6/02-redis%E9%9B%86%E7%BE%A4/index.xml" rel="alternate" type="application/rss+xml" title="02 redis集群 :: 暮鼓晨钟">
-    <link href="/images/favicon.png?1797569302" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1797569302" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1797569302" defer></script>
-    <script src="/js/search-lunr.min.js?1797569302" defer></script>
-    <script src="/js/search.min.js?1797569302" defer></script>
+    <link href="/images/favicon.png?1797822089" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797822089" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797822089" defer></script>
+    <script src="/js/search-lunr.min.js?1797822089" defer></script>
+    <script src="/js/search.min.js?1797822089" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1797569302";
+      window.relearn.index_js_url="/searchindex.en.js?1797822089";
     </script>
-    <script src="/js/lunr/lunr.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.zh.min.js?1797569302" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.zh.min.js?1797822089" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['zh'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1797569302" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797569302" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797569302" rel="stylesheet">
-    <link href="/css/theme.min.css?1797569302" rel="stylesheet">
-    <link href="/css/format-print.min.css?1797569302" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797822089" rel="stylesheet">
+    <link href="/css/theme.min.css?1797822089" rel="stylesheet">
+    <link href="/css/format-print.min.css?1797822089" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -92,7 +92,7 @@
       window.relearn.initVariant();
       window.relearn.markVariant();
     </script>
-    <link href="/css/custom.css?1797569302" rel="stylesheet">
+    <link href="/css/custom.css?1797822089" rel="stylesheet">
   </head>
   <body class="mobile-support print" data-origin="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/docker/%E8%BF%9B%E9%98%B6/02-redis%E9%9B%86%E7%BE%A4/index.html">
     <div id="R-body" class="default-animation">
@@ -178,26 +178,26 @@
 <h2 id="三主三从集群">三主三从集群<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <h3 id="搭建集群">搭建集群<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <h4 id="集群架构">集群架构<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
-<p><a href="#R-image-d5636dfa3d81b4b0c90fc28cbf721ce8" class="lightbox-link"><img alt="image-20260319193009840" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/docker/%E8%BF%9B%E9%98%B6/02-redis%E9%9B%86%E7%BE%A4/image-20260319193009840.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-d5636dfa3d81b4b0c90fc28cbf721ce8"><img alt="image-20260319193009840" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/docker/%E8%BF%9B%E9%98%B6/02-redis%E9%9B%86%E7%BE%A4/image-20260319193009840.png"></a></p>
+<p><a href="#R-image-379ff382fbc88526474bcf541412e064" class="lightbox-link"><img alt="image-20260319193009840" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/docker/%E8%BF%9B%E9%98%B6/02-redis%E9%9B%86%E7%BE%A4/image-20260319193009840.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-379ff382fbc88526474bcf541412e064"><img alt="image-20260319193009840" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/docker/%E8%BF%9B%E9%98%B6/02-redis%E9%9B%86%E7%BE%A4/image-20260319193009840.png"></a></p>
 <p>图中的port是理想状态，部署时以实际情况为准。</p>
 <h4 id="容器启动配置">容器启动配置<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
 <p>这里使用的是主机模式，所以要指定端口号，端口号也占用的是主机的端口号。</p>
-<div class="tab-panel" data-tab-group="R-tabs-f1dfaac9ff1870c24708370e1b39c3be">
+<div class="tab-panel" data-tab-group="R-tabs-80d5e55020258bbd27913b104238478a">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-a90094508eb257fd9bdd7a51bd1dbe84" aria-expanded="true"
+      aria-controls="R-tab-id-28159f267d00395443f40926bfbdd8ac" aria-expanded="true"
       data-tab-item="R-tab-456ed78d545eb75a05b57f0ac7d9d61f"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-f1dfaac9ff1870c24708370e1b39c3be','R-tab-456ed78d545eb75a05b57f0ac7d9d61f')"
+      onclick="switchTab('R-tabs-80d5e55020258bbd27913b104238478a','R-tab-456ed78d545eb75a05b57f0ac7d9d61f')"
     >
       <span class="tab-nav-text">启动服务命令</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-a90094508eb257fd9bdd7a51bd1dbe84"
+      id="R-tab-id-28159f267d00395443f40926bfbdd8ac"
       data-tab-item="R-tab-456ed78d545eb75a05b57f0ac7d9d61f"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -243,21 +243,21 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>&gt;&gt;&gt; Check slots coverage...
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span><span style="color:#f92672">[</span>OK<span style="color:#f92672">]</span> All <span style="color:#ae81ff">16384</span> slots covered.</span></span></code></pre></div>
 <h4 id="查看集群信息">查看集群信息<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
-<div class="tab-panel" data-tab-group="R-tabs-15012fe089c5625a753a658211d1d2a1">
+<div class="tab-panel" data-tab-group="R-tabs-2cf0838f8c04136a58d2fb9dac398353">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-3bb141a59dfca14e2fba8b14bff08675" aria-expanded="true"
+      aria-controls="R-tab-id-7f6d32fc1ba4fed5e2df646977978e05" aria-expanded="true"
       data-tab-item="R-tab-e1dc7e3a67a4d872c699c3478bcb1496"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-15012fe089c5625a753a658211d1d2a1','R-tab-e1dc7e3a67a4d872c699c3478bcb1496')"
+      onclick="switchTab('R-tabs-2cf0838f8c04136a58d2fb9dac398353','R-tab-e1dc7e3a67a4d872c699c3478bcb1496')"
     >
       <span class="tab-nav-text">查看集群信息</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-3bb141a59dfca14e2fba8b14bff08675"
+      id="R-tab-id-7f6d32fc1ba4fed5e2df646977978e05"
       data-tab-item="R-tab-e1dc7e3a67a4d872c699c3478bcb1496"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -275,21 +275,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-ea645fa491767b8057366cc9e3d1bda4">
+</div><div class="tab-panel" data-tab-group="R-tabs-d87f20c3a4c8d6215f347c37f3fc30dc">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-b04ab15c2baa53f05f99ba27a009dffc" aria-expanded="true"
+      aria-controls="R-tab-id-bc809a2a71c69ff4b5b41ae37e3dc7a1" aria-expanded="true"
       data-tab-item="R-tab-d99542537da3b408232c33811782d1ef"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-ea645fa491767b8057366cc9e3d1bda4','R-tab-d99542537da3b408232c33811782d1ef')"
+      onclick="switchTab('R-tabs-d87f20c3a4c8d6215f347c37f3fc30dc','R-tab-d99542537da3b408232c33811782d1ef')"
     >
       <span class="tab-nav-text">查看集群节点</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-b04ab15c2baa53f05f99ba27a009dffc"
+      id="R-tab-id-bc809a2a71c69ff4b5b41ae37e3dc7a1"
       data-tab-item="R-tab-d99542537da3b408232c33811782d1ef"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -308,21 +308,21 @@
     </div>
   </div>
 </div><h4 id="集群验证">集群验证<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
-<div class="tab-panel" data-tab-group="R-tabs-7076e9effccf648fe756933fc2347ed2">
+<div class="tab-panel" data-tab-group="R-tabs-c04565648ca4086bfa2cbaa487573da1">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-7e6c69c676abdae8e18742833e93325e" aria-expanded="true"
+      aria-controls="R-tab-id-9232de985f1ac4c3fe8d047e18c47f1c" aria-expanded="true"
       data-tab-item="R-tab-bf27a3484d84424deac4e66bb8c01d6a"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-7076e9effccf648fe756933fc2347ed2','R-tab-bf27a3484d84424deac4e66bb8c01d6a')"
+      onclick="switchTab('R-tabs-c04565648ca4086bfa2cbaa487573da1','R-tab-bf27a3484d84424deac4e66bb8c01d6a')"
     >
       <span class="tab-nav-text">单机登录命令验证</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-7e6c69c676abdae8e18742833e93325e"
+      id="R-tab-id-9232de985f1ac4c3fe8d047e18c47f1c"
       data-tab-item="R-tab-bf27a3484d84424deac4e66bb8c01d6a"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -337,21 +337,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-695b750cf645210461eb063b29416686">
+</div><div class="tab-panel" data-tab-group="R-tabs-cdb4999db3cb1a7b36e141c051c92385">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-86b39e8915df539c046e7ebfec3b4bf8" aria-expanded="true"
+      aria-controls="R-tab-id-898f5cd0eab3d3676103c9317f0157e0" aria-expanded="true"
       data-tab-item="R-tab-dd2980132162165820234240bde48ff6"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-695b750cf645210461eb063b29416686','R-tab-dd2980132162165820234240bde48ff6')"
+      onclick="switchTab('R-tabs-cdb4999db3cb1a7b36e141c051c92385','R-tab-dd2980132162165820234240bde48ff6')"
     >
       <span class="tab-nav-text">集群登录命令验证</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-86b39e8915df539c046e7ebfec3b4bf8"
+      id="R-tab-id-898f5cd0eab3d3676103c9317f0157e0"
       data-tab-item="R-tab-dd2980132162165820234240bde48ff6"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -372,21 +372,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-1e88521c525d2ec8b228128f031afdb0">
+</div><div class="tab-panel" data-tab-group="R-tabs-88736306a2f036b3a91c3c731d0f54db">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-9837b37af258a5db58c1e8944d671b03" aria-expanded="true"
+      aria-controls="R-tab-id-d4d35f2e1d3e2e6b62ad1efb52145c70" aria-expanded="true"
       data-tab-item="R-tab-dd5b34a69ebb7261566af82ef8b68d59"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-1e88521c525d2ec8b228128f031afdb0','R-tab-dd5b34a69ebb7261566af82ef8b68d59')"
+      onclick="switchTab('R-tabs-88736306a2f036b3a91c3c731d0f54db','R-tab-dd5b34a69ebb7261566af82ef8b68d59')"
     >
       <span class="tab-nav-text">redis集群检查</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-9837b37af258a5db58c1e8944d671b03"
+      id="R-tab-id-d4d35f2e1d3e2e6b62ad1efb52145c70"
       data-tab-item="R-tab-dd5b34a69ebb7261566af82ef8b68d59"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -425,23 +425,23 @@
   </div>
 </div><h3 id="运维场景">运维场景<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <h4 id="主从切换">主从切换<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
-<p><a href="#R-image-938eebd52a73f49ca455db9edc004ed2" class="lightbox-link"><img alt="image-20260319215424267" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/docker/%E8%BF%9B%E9%98%B6/02-redis%E9%9B%86%E7%BE%A4/image-20260319215424267.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-938eebd52a73f49ca455db9edc004ed2"><img alt="image-20260319215424267" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/docker/%E8%BF%9B%E9%98%B6/02-redis%E9%9B%86%E7%BE%A4/image-20260319215424267.png"></a></p>
-<div class="tab-panel" data-tab-group="R-tabs-480d79616de18d0cfa02dba2ea5899de">
+<p><a href="#R-image-a7b4996020913de59cf4b82738f46e53" class="lightbox-link"><img alt="image-20260319215424267" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/docker/%E8%BF%9B%E9%98%B6/02-redis%E9%9B%86%E7%BE%A4/image-20260319215424267.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-a7b4996020913de59cf4b82738f46e53"><img alt="image-20260319215424267" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/docker/%E8%BF%9B%E9%98%B6/02-redis%E9%9B%86%E7%BE%A4/image-20260319215424267.png"></a></p>
+<div class="tab-panel" data-tab-group="R-tabs-6a296ed8ee4222f9c10d2728180e38a0">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-1b323917fb37caae7df41dbcc4d1ca9b" aria-expanded="true"
+      aria-controls="R-tab-id-c95264b12423e0ee71a5b68645f1d81c" aria-expanded="true"
       data-tab-item="R-tab-a8742b68f721b29feaa66c906455ebf6"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-480d79616de18d0cfa02dba2ea5899de','R-tab-a8742b68f721b29feaa66c906455ebf6')"
+      onclick="switchTab('R-tabs-6a296ed8ee4222f9c10d2728180e38a0','R-tab-a8742b68f721b29feaa66c906455ebf6')"
     >
       <span class="tab-nav-text">停容器验证</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-1b323917fb37caae7df41dbcc4d1ca9b"
+      id="R-tab-id-c95264b12423e0ee71a5b68645f1d81c"
       data-tab-item="R-tab-a8742b68f721b29feaa66c906455ebf6"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -466,21 +466,21 @@
     </div>
   </div>
 </div><p>可以看到6381已下线，6384切换为master。</p>
-<div class="tab-panel" data-tab-group="R-tabs-282a9a7eb01369655eaaffa6556e83e5">
+<div class="tab-panel" data-tab-group="R-tabs-77249327555e98fac72ed7c4e7b42cbd">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-827c63b8f674fc4dcd3627ad42606fe3" aria-expanded="true"
+      aria-controls="R-tab-id-384f2acb4b96a31ee188d5161d5d7d95" aria-expanded="true"
       data-tab-item="R-tab-94799dadec031e8e9b3b57ef960d4604"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-282a9a7eb01369655eaaffa6556e83e5','R-tab-94799dadec031e8e9b3b57ef960d4604')"
+      onclick="switchTab('R-tabs-77249327555e98fac72ed7c4e7b42cbd','R-tab-94799dadec031e8e9b3b57ef960d4604')"
     >
       <span class="tab-nav-text">验证业务数据</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-827c63b8f674fc4dcd3627ad42606fe3"
+      id="R-tab-id-384f2acb4b96a31ee188d5161d5d7d95"
       data-tab-item="R-tab-94799dadec031e8e9b3b57ef960d4604"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -500,21 +500,21 @@
     </div>
   </div>
 </div><p>原来6381上的业务数据，通过6384节点也可以正常查询到。</p>
-<div class="tab-panel" data-tab-group="R-tabs-d177e016c527c6d99b48494d8d518d14">
+<div class="tab-panel" data-tab-group="R-tabs-fdd770711ec955efaf7115a3a7698450">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-3fcd7555dff1bccde48a5d4a6a6d834d" aria-expanded="true"
+      aria-controls="R-tab-id-35921fe5faf629afcc0c0675e299a4b5" aria-expanded="true"
       data-tab-item="R-tab-03380b67220ef199f6611ed3b13d4869"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-d177e016c527c6d99b48494d8d518d14','R-tab-03380b67220ef199f6611ed3b13d4869')"
+      onclick="switchTab('R-tabs-fdd770711ec955efaf7115a3a7698450','R-tab-03380b67220ef199f6611ed3b13d4869')"
     >
       <span class="tab-nav-text">启容器验证</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-3fcd7555dff1bccde48a5d4a6a6d834d"
+      id="R-tab-id-35921fe5faf629afcc0c0675e299a4b5"
       data-tab-item="R-tab-03380b67220ef199f6611ed3b13d4869"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -539,21 +539,21 @@
     </div>
   </div>
 </div><p>6384为master，6381为从机。</p>
-<div class="tab-panel" data-tab-group="R-tabs-a223468f9a3005c2c9a188184f2df1d6">
+<div class="tab-panel" data-tab-group="R-tabs-cc6646b9f7f68a586f7bd37311c69cda">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-0a27944edeb75509ed9e826e30e69b25" aria-expanded="true"
+      aria-controls="R-tab-id-f7abe447ba9a40eb100c64c4d8f04499" aria-expanded="true"
       data-tab-item="R-tab-932da1962a9c4279a3f5ed0cf813e372"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-a223468f9a3005c2c9a188184f2df1d6','R-tab-932da1962a9c4279a3f5ed0cf813e372')"
+      onclick="switchTab('R-tabs-cc6646b9f7f68a586f7bd37311c69cda','R-tab-932da1962a9c4279a3f5ed0cf813e372')"
     >
       <span class="tab-nav-text">强迫症式恢复主从关系</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-0a27944edeb75509ed9e826e30e69b25"
+      id="R-tab-id-f7abe447ba9a40eb100c64c4d8f04499"
       data-tab-item="R-tab-932da1962a9c4279a3f5ed0cf813e372"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -573,21 +573,21 @@
     </div>
   </div>
 </div><h4 id="集群扩容">集群扩容<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
-<div class="tab-panel" data-tab-group="R-tabs-47bf7687d825e608f3f202da46c5410d">
+<div class="tab-panel" data-tab-group="R-tabs-9eeba6e8e243e896fa6770f035c0a17a">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-74dd53e329496c62b79e75812c593459" aria-expanded="true"
+      aria-controls="R-tab-id-e98c5052dec4989564cca1b94efdfc0d" aria-expanded="true"
       data-tab-item="R-tab-bf8e01a8b1668faa0e604484cde451ec"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-47bf7687d825e608f3f202da46c5410d','R-tab-bf8e01a8b1668faa0e604484cde451ec')"
+      onclick="switchTab('R-tabs-9eeba6e8e243e896fa6770f035c0a17a','R-tab-bf8e01a8b1668faa0e604484cde451ec')"
     >
       <span class="tab-nav-text">新建节点</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-74dd53e329496c62b79e75812c593459"
+      id="R-tab-id-e98c5052dec4989564cca1b94efdfc0d"
       data-tab-item="R-tab-bf8e01a8b1668faa0e604484cde451ec"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -600,21 +600,21 @@
     </div>
   </div>
 </div><p>通过领路人（6381）找到组织（集群），然后加入集群。</p>
-<div class="tab-panel" data-tab-group="R-tabs-01226160e242b90dabcb43010435427d">
+<div class="tab-panel" data-tab-group="R-tabs-3dc8fae4e24e3e25da4268c1a2e735ce">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-e068fb876185c50d82a7f94908d9ff63" aria-expanded="true"
+      aria-controls="R-tab-id-9783cfec3d723d871f9094dbe7f2b47c" aria-expanded="true"
       data-tab-item="R-tab-a6dc87e49badbfdf3191a638534f8f5e"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-01226160e242b90dabcb43010435427d','R-tab-a6dc87e49badbfdf3191a638534f8f5e')"
+      onclick="switchTab('R-tabs-3dc8fae4e24e3e25da4268c1a2e735ce','R-tab-a6dc87e49badbfdf3191a638534f8f5e')"
     >
       <span class="tab-nav-text">6387作为master加入集群</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-e068fb876185c50d82a7f94908d9ff63"
+      id="R-tab-id-9783cfec3d723d871f9094dbe7f2b47c"
       data-tab-item="R-tab-a6dc87e49badbfdf3191a638534f8f5e"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -638,21 +638,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-c8671f9489bdaea5e4fd7f7ccf66bf6a">
+</div><div class="tab-panel" data-tab-group="R-tabs-3f5ae93dbb763315d9281cd93d3222de">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-5646a96260734288054cd89adaf58b86" aria-expanded="true"
+      aria-controls="R-tab-id-390258b2b8b1191d60fd1ed74cccf9de" aria-expanded="true"
       data-tab-item="R-tab-780d2f9fe120238afead63d68aa21fe6"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-c8671f9489bdaea5e4fd7f7ccf66bf6a','R-tab-780d2f9fe120238afead63d68aa21fe6')"
+      onclick="switchTab('R-tabs-3f5ae93dbb763315d9281cd93d3222de','R-tab-780d2f9fe120238afead63d68aa21fe6')"
     >
       <span class="tab-nav-text">集群检查</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-5646a96260734288054cd89adaf58b86"
+      id="R-tab-id-390258b2b8b1191d60fd1ed74cccf9de"
       data-tab-item="R-tab-780d2f9fe120238afead63d68aa21fe6"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -679,21 +679,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-131ead768772599d42757a1cfa1dcb61">
+</div><div class="tab-panel" data-tab-group="R-tabs-a1f49de90b75b15ecc40793377e6f9bb">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-668c12bf9cb099f58cdace5dff38b1c4" aria-expanded="true"
+      aria-controls="R-tab-id-269d2c7e9453d453706890f9289ebf2b" aria-expanded="true"
       data-tab-item="R-tab-31c494adf80a9c2378b48187d2be9082"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-131ead768772599d42757a1cfa1dcb61','R-tab-31c494adf80a9c2378b48187d2be9082')"
+      onclick="switchTab('R-tabs-a1f49de90b75b15ecc40793377e6f9bb','R-tab-31c494adf80a9c2378b48187d2be9082')"
     >
       <span class="tab-nav-text">重新分配槽号</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-668c12bf9cb099f58cdace5dff38b1c4"
+      id="R-tab-id-269d2c7e9453d453706890f9289ebf2b"
       data-tab-item="R-tab-31c494adf80a9c2378b48187d2be9082"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -718,21 +718,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-c16fa9ff52bba8ed77fbc93aa2b36d13">
+</div><div class="tab-panel" data-tab-group="R-tabs-b19949c1bca044b3501b0a88fab1684e">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-4d23019cd96280dc6d4a994ad8bca96f" aria-expanded="true"
+      aria-controls="R-tab-id-795bddc11a917a17a8997953293c4bd7" aria-expanded="true"
       data-tab-item="R-tab-1703e563642a8b981be3badda4867538"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-c16fa9ff52bba8ed77fbc93aa2b36d13','R-tab-1703e563642a8b981be3badda4867538')"
+      onclick="switchTab('R-tabs-b19949c1bca044b3501b0a88fab1684e','R-tab-1703e563642a8b981be3badda4867538')"
     >
       <span class="tab-nav-text">检查集群</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-4d23019cd96280dc6d4a994ad8bca96f"
+      id="R-tab-id-795bddc11a917a17a8997953293c4bd7"
       data-tab-item="R-tab-1703e563642a8b981be3badda4867538"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -761,21 +761,21 @@
     </div>
   </div>
 </div><p>新加入节点分配槽位，不是整个集群从头重新分配槽位，只是从之前的主节点匀一部分给新节点，满足分配规则即可。目的是为了集群稳定性。</p>
-<div class="tab-panel" data-tab-group="R-tabs-ebdf6d4a64e02769c22789c433425f1a">
+<div class="tab-panel" data-tab-group="R-tabs-655f1e3020e4265da47c731bf0cd0ea2">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-3d44c6bcc39872acb6c36870200d5b54" aria-expanded="true"
+      aria-controls="R-tab-id-93fa844cdb5c158599b73a02ba487806" aria-expanded="true"
       data-tab-item="R-tab-b611578393970b7ed7c9847c70897f83"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-ebdf6d4a64e02769c22789c433425f1a','R-tab-b611578393970b7ed7c9847c70897f83')"
+      onclick="switchTab('R-tabs-655f1e3020e4265da47c731bf0cd0ea2','R-tab-b611578393970b7ed7c9847c70897f83')"
     >
       <span class="tab-nav-text">6388接入主机</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-3d44c6bcc39872acb6c36870200d5b54"
+      id="R-tab-id-93fa844cdb5c158599b73a02ba487806"
       data-tab-item="R-tab-b611578393970b7ed7c9847c70897f83"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -798,21 +798,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-d14d48dff15192cdaa4ac78da06afab0">
+</div><div class="tab-panel" data-tab-group="R-tabs-4c8cc326dc8b1425b0d35c046520e06b">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-09e6874f65a5ce6ccfbaa31eb4cb5d0e" aria-expanded="true"
+      aria-controls="R-tab-id-83d5ba2d0c7087711e47926a77d08481" aria-expanded="true"
       data-tab-item="R-tab-1703e563642a8b981be3badda4867538"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-d14d48dff15192cdaa4ac78da06afab0','R-tab-1703e563642a8b981be3badda4867538')"
+      onclick="switchTab('R-tabs-4c8cc326dc8b1425b0d35c046520e06b','R-tab-1703e563642a8b981be3badda4867538')"
     >
       <span class="tab-nav-text">检查集群</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-09e6874f65a5ce6ccfbaa31eb4cb5d0e"
+      id="R-tab-id-83d5ba2d0c7087711e47926a77d08481"
       data-tab-item="R-tab-1703e563642a8b981be3badda4867538"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -840,21 +840,21 @@
     </div>
   </div>
 </div><h4 id="集群缩容">集群缩容<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
-<div class="tab-panel" data-tab-group="R-tabs-f083f5e8ec2c549fa745a30ec750543c">
+<div class="tab-panel" data-tab-group="R-tabs-7709002f2531b069a105f9d3f05820a2">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-2512c6d8d6828889262cc044447da03b" aria-expanded="true"
+      aria-controls="R-tab-id-69b7b873251bf214989cd1b34b717576" aria-expanded="true"
       data-tab-item="R-tab-5a3cb3163c4024a049315fcc15e098a4"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-f083f5e8ec2c549fa745a30ec750543c','R-tab-5a3cb3163c4024a049315fcc15e098a4')"
+      onclick="switchTab('R-tabs-7709002f2531b069a105f9d3f05820a2','R-tab-5a3cb3163c4024a049315fcc15e098a4')"
     >
       <span class="tab-nav-text">删除6388从机</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-2512c6d8d6828889262cc044447da03b"
+      id="R-tab-id-69b7b873251bf214989cd1b34b717576"
       data-tab-item="R-tab-5a3cb3163c4024a049315fcc15e098a4"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -874,21 +874,21 @@
     </div>
   </div>
 </div><p>本次分配槽位号，为了方便，一次将所有槽号都给6381。</p>
-<div class="tab-panel" data-tab-group="R-tabs-dfdd8410a1c6aace1c0252f17b03cdc8">
+<div class="tab-panel" data-tab-group="R-tabs-60e22ab4bd8e674a5b6c1a99835639fc">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-ec6d2ba7c9d58ba87c1c8f69c5fab132" aria-expanded="true"
+      aria-controls="R-tab-id-b1bb49ffb0e20e7ac4c6e214dbacda1a" aria-expanded="true"
       data-tab-item="R-tab-41a9e9426fe5a460344cf2ed385ac190"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-dfdd8410a1c6aace1c0252f17b03cdc8','R-tab-41a9e9426fe5a460344cf2ed385ac190')"
+      onclick="switchTab('R-tabs-60e22ab4bd8e674a5b6c1a99835639fc','R-tab-41a9e9426fe5a460344cf2ed385ac190')"
     >
       <span class="tab-nav-text">重新分配槽位</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-ec6d2ba7c9d58ba87c1c8f69c5fab132"
+      id="R-tab-id-b1bb49ffb0e20e7ac4c6e214dbacda1a"
       data-tab-item="R-tab-41a9e9426fe5a460344cf2ed385ac190"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -915,21 +915,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-c439131745c202d4af3613486dab6b34">
+</div><div class="tab-panel" data-tab-group="R-tabs-0d5f51eef664174099bc04bfb695aabb">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-d6ba451c48a8439b04da086fbe95c049" aria-expanded="true"
+      aria-controls="R-tab-id-86ade16579ae7f9a6e97ff0ef487f6fa" aria-expanded="true"
       data-tab-item="R-tab-1703e563642a8b981be3badda4867538"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-c439131745c202d4af3613486dab6b34','R-tab-1703e563642a8b981be3badda4867538')"
+      onclick="switchTab('R-tabs-0d5f51eef664174099bc04bfb695aabb','R-tab-1703e563642a8b981be3badda4867538')"
     >
       <span class="tab-nav-text">检查集群</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-d6ba451c48a8439b04da086fbe95c049"
+      id="R-tab-id-86ade16579ae7f9a6e97ff0ef487f6fa"
       data-tab-item="R-tab-1703e563642a8b981be3badda4867538"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -957,21 +957,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-f84c3721f41964093c44adf5aa21b69a">
+</div><div class="tab-panel" data-tab-group="R-tabs-ad3329bf768d31d70619d22ed7b0248e">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-f1b546cdf6797ffe532c6945cb453b8e" aria-expanded="true"
+      aria-controls="R-tab-id-5f1c590fc4cb2ed69fb2909cc6e360c5" aria-expanded="true"
       data-tab-item="R-tab-b58d5a40f6a0cc9954bb1fb97cf0016e"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-f84c3721f41964093c44adf5aa21b69a','R-tab-b58d5a40f6a0cc9954bb1fb97cf0016e')"
+      onclick="switchTab('R-tabs-ad3329bf768d31d70619d22ed7b0248e','R-tab-b58d5a40f6a0cc9954bb1fb97cf0016e')"
     >
       <span class="tab-nav-text">删除6387节点</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-f1b546cdf6797ffe532c6945cb453b8e"
+      id="R-tab-id-5f1c590fc4cb2ed69fb2909cc6e360c5"
       data-tab-item="R-tab-b58d5a40f6a0cc9954bb1fb97cf0016e"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -985,21 +985,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-ef66189eeb1a6646ee3c7288beee557e">
+</div><div class="tab-panel" data-tab-group="R-tabs-9ba39d263ad6c6604322d869d1bdca34">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-71d286b82a46bf1687c7ba5887afc7c1" aria-expanded="true"
+      aria-controls="R-tab-id-832448c1150067b06befaba39e14684a" aria-expanded="true"
       data-tab-item="R-tab-1703e563642a8b981be3badda4867538"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-ef66189eeb1a6646ee3c7288beee557e','R-tab-1703e563642a8b981be3badda4867538')"
+      onclick="switchTab('R-tabs-9ba39d263ad6c6604322d869d1bdca34','R-tab-1703e563642a8b981be3badda4867538')"
     >
       <span class="tab-nav-text">检查集群</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-71d286b82a46bf1687c7ba5887afc7c1"
+      id="R-tab-id-832448c1150067b06befaba39e14684a"
       data-tab-item="R-tab-1703e563642a8b981be3badda4867538"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -1041,9 +1041,9 @@
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797569302"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797569302" defer></script>
-    <script src="/js/theme.min.js?1797569302" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797822089"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797822089" defer></script>
+    <script src="/js/theme.min.js?1797822089" defer></script>
 
 <style>
     .highlight {

@@ -22,27 +22,27 @@
     <title>kubernetes 日常总结 :: 暮鼓晨钟</title>
     <link href="https://caijemmy.github.io/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E6%97%A5%E5%B8%B8%E6%80%BB%E7%BB%93/index.html" rel="canonical" type="text/html" title="kubernetes 日常总结 :: 暮鼓晨钟">
     <link href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E6%97%A5%E5%B8%B8%E6%80%BB%E7%BB%93/index.xml" rel="alternate" type="application/rss+xml" title="kubernetes 日常总结 :: 暮鼓晨钟">
-    <link href="/images/favicon.png?1797569302" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1797569302" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1797569302" defer></script>
-    <script src="/js/search-lunr.min.js?1797569302" defer></script>
-    <script src="/js/search.min.js?1797569302" defer></script>
+    <link href="/images/favicon.png?1797822089" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797822089" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797822089" defer></script>
+    <script src="/js/search-lunr.min.js?1797822089" defer></script>
+    <script src="/js/search.min.js?1797822089" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1797569302";
+      window.relearn.index_js_url="/searchindex.en.js?1797822089";
     </script>
-    <script src="/js/lunr/lunr.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.zh.min.js?1797569302" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.zh.min.js?1797822089" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['zh'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1797569302" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797569302" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797569302" rel="stylesheet">
-    <link href="/css/theme.min.css?1797569302" rel="stylesheet">
-    <link href="/css/format-print.min.css?1797569302" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797822089" rel="stylesheet">
+    <link href="/css/theme.min.css?1797822089" rel="stylesheet">
+    <link href="/css/format-print.min.css?1797822089" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -91,7 +91,7 @@
       window.relearn.initVariant();
       window.relearn.markVariant();
     </script>
-    <link href="/css/custom.css?1797569302" rel="stylesheet">
+    <link href="/css/custom.css?1797822089" rel="stylesheet">
   </head>
   <body class="mobile-support print" data-origin="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E6%97%A5%E5%B8%B8%E6%80%BB%E7%BB%93/index.html">
     <div id="R-body" class="default-animation">
@@ -170,21 +170,21 @@
 
 <h1 id="pod删除卡30秒后被k8s强杀">pod删除卡30秒后被k8s强杀</h1>
 
-<div class="tab-panel" data-tab-group="R-tabs-e8cc260f65828a8f08d7a2e23fdf2178">
+<div class="tab-panel" data-tab-group="R-tabs-6ed75575055f018fef7a538098e85490">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-4c5a8e855fbbd1cd3f1142547b7f50fe" aria-expanded="true"
+      aria-controls="R-tab-id-a810a07d3707ae0daa635202f69861c5" aria-expanded="true"
       data-tab-item="R-tab-c1ba40602cd12d5bdc8f61beb3c66315"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-e8cc260f65828a8f08d7a2e23fdf2178','R-tab-c1ba40602cd12d5bdc8f61beb3c66315')"
+      onclick="switchTab('R-tabs-6ed75575055f018fef7a538098e85490','R-tab-c1ba40602cd12d5bdc8f61beb3c66315')"
     >
       <span class="tab-nav-text">pod删除观测现象</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-4c5a8e855fbbd1cd3f1142547b7f50fe"
+      id="R-tab-id-a810a07d3707ae0daa635202f69861c5"
       data-tab-item="R-tab-c1ba40602cd12d5bdc8f61beb3c66315"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -205,21 +205,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-e8a939979f1f1177de3001766e9ca811">
+</div><div class="tab-panel" data-tab-group="R-tabs-63369115bc42850970815beae1855708">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-7de6e437df6bd04e6a5be57a76f53d80" aria-expanded="true"
+      aria-controls="R-tab-id-b242c14e77be766fb0ec87da55a8a6a1" aria-expanded="true"
       data-tab-item="R-tab-99a8da9ab48c11d25fb09013841beed4"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-e8a939979f1f1177de3001766e9ca811','R-tab-99a8da9ab48c11d25fb09013841beed4')"
+      onclick="switchTab('R-tabs-63369115bc42850970815beae1855708','R-tab-99a8da9ab48c11d25fb09013841beed4')"
     >
       <span class="tab-nav-text">问题排查过程</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-7de6e437df6bd04e6a5be57a76f53d80"
+      id="R-tab-id-b242c14e77be766fb0ec87da55a8a6a1"
       data-tab-item="R-tab-99a8da9ab48c11d25fb09013841beed4"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -242,21 +242,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-a27d88b1bfa1ea322ff62a7eb4c8fcab">
+</div><div class="tab-panel" data-tab-group="R-tabs-e218ec8f467bf6c027988aec9d604130">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-25d3b45f8c37b86bbe4cdbb5cb56f99d" aria-expanded="true"
+      aria-controls="R-tab-id-b9333dd18e15e157b2f510da0eb6b33e" aria-expanded="true"
       data-tab-item="R-tab-c1bafd2ab0757163a71cee824eb344e4"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-a27d88b1bfa1ea322ff62a7eb4c8fcab','R-tab-c1bafd2ab0757163a71cee824eb344e4')"
+      onclick="switchTab('R-tabs-e218ec8f467bf6c027988aec9d604130','R-tab-c1bafd2ab0757163a71cee824eb344e4')"
     >
       <span class="tab-nav-text">容器内查看进程</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-25d3b45f8c37b86bbe4cdbb5cb56f99d"
+      id="R-tab-id-b9333dd18e15e157b2f510da0eb6b33e"
       data-tab-item="R-tab-c1bafd2ab0757163a71cee824eb344e4"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -270,21 +270,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-45dea48afcdab39f6269add2e7288fe0">
+</div><div class="tab-panel" data-tab-group="R-tabs-fdf472f262b47f22471d606975d7cdb0">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-edceb3acf53a11a54aa23e50d0f03618" aria-expanded="true"
+      aria-controls="R-tab-id-0fa9fa07d42bf6956bafb2213f13ded3" aria-expanded="true"
       data-tab-item="R-tab-95e7d5097cbf70becd7d51059c38f405"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-45dea48afcdab39f6269add2e7288fe0','R-tab-95e7d5097cbf70becd7d51059c38f405')"
+      onclick="switchTab('R-tabs-fdf472f262b47f22471d606975d7cdb0','R-tab-95e7d5097cbf70becd7d51059c38f405')"
     >
       <span class="tab-nav-text">修复容器启动脚本，重新编译镜像</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-edceb3acf53a11a54aa23e50d0f03618"
+      id="R-tab-id-0fa9fa07d42bf6956bafb2213f13ded3"
       data-tab-item="R-tab-95e7d5097cbf70becd7d51059c38f405"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -303,21 +303,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-eb94a88e7f9cdbb6334390affd51902a">
+</div><div class="tab-panel" data-tab-group="R-tabs-b22a6af52bd73a1ecafdbce0ada0a996">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-5540e9bd8e1ec4d135c8a45e9b086eb8" aria-expanded="true"
+      aria-controls="R-tab-id-440f92a3ba7127d043a37767b87d60f7" aria-expanded="true"
       data-tab-item="R-tab-cd8992b644e6c18367861a4d913fd116"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-eb94a88e7f9cdbb6334390affd51902a','R-tab-cd8992b644e6c18367861a4d913fd116')"
+      onclick="switchTab('R-tabs-b22a6af52bd73a1ecafdbce0ada0a996','R-tab-cd8992b644e6c18367861a4d913fd116')"
     >
       <span class="tab-nav-text">验证</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-5540e9bd8e1ec4d135c8a45e9b086eb8"
+      id="R-tab-id-440f92a3ba7127d043a37767b87d60f7"
       data-tab-item="R-tab-cd8992b644e6c18367861a4d913fd116"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -423,9 +423,9 @@
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797569302"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797569302" defer></script>
-    <script src="/js/theme.min.js?1797569302" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797822089"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797822089" defer></script>
+    <script src="/js/theme.min.js?1797822089" defer></script>
 
 <style>
     .highlight {

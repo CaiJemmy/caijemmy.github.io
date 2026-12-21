@@ -23,27 +23,27 @@
     <title>08、K8S调度管理之部署ingress-nginx :: 暮鼓晨钟</title>
     <link href="https://caijemmy.github.io/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/%E9%83%A8%E7%BD%B2ingress-nginx/index.html" rel="canonical" type="text/html" title="08、K8S调度管理之部署ingress-nginx :: 暮鼓晨钟">
     <link href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/%E9%83%A8%E7%BD%B2ingress-nginx/index.xml" rel="alternate" type="application/rss+xml" title="08、K8S调度管理之部署ingress-nginx :: 暮鼓晨钟">
-    <link href="/images/favicon.png?1797569302" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1797569302" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1797569302" defer></script>
-    <script src="/js/search-lunr.min.js?1797569302" defer></script>
-    <script src="/js/search.min.js?1797569302" defer></script>
+    <link href="/images/favicon.png?1797822089" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797822089" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797822089" defer></script>
+    <script src="/js/search-lunr.min.js?1797822089" defer></script>
+    <script src="/js/search.min.js?1797822089" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1797569302";
+      window.relearn.index_js_url="/searchindex.en.js?1797822089";
     </script>
-    <script src="/js/lunr/lunr.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.zh.min.js?1797569302" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.zh.min.js?1797822089" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['zh'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1797569302" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797569302" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797569302" rel="stylesheet">
-    <link href="/css/theme.min.css?1797569302" rel="stylesheet">
-    <link href="/css/format-print.min.css?1797569302" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797822089" rel="stylesheet">
+    <link href="/css/theme.min.css?1797822089" rel="stylesheet">
+    <link href="/css/format-print.min.css?1797822089" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -92,7 +92,7 @@
       window.relearn.initVariant();
       window.relearn.markVariant();
     </script>
-    <link href="/css/custom.css?1797569302" rel="stylesheet">
+    <link href="/css/custom.css?1797822089" rel="stylesheet">
   </head>
   <body class="mobile-support print" data-origin="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/%E9%83%A8%E7%BD%B2ingress-nginx/index.html">
     <div id="R-body" class="default-animation">
@@ -153,7 +153,7 @@
 <span class="btn cstyle button link noborder notitle interactive"><a href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/%E9%83%A8%E7%BD%B2ingress-nginx/index.print.html" title="打印整章 (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
             </div>
             <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle button link noborder notitle interactive"><a href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/index.html" title="08、K8S调度管理 (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+<span class="btn cstyle button link noborder notitle interactive"><a href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/gatewayapi/index.html" title="08、K8S调度管理之gatewayAPI (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
             </div>
             <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
 <span class="btn cstyle button link noborder notitle interactive"><a href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/index.html" title="09、K8S集群管理 (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
@@ -187,21 +187,21 @@
 
 <h2 id="为什么需要部署-kube-webhook-certgen组件">为什么需要部署 kube-webhook-certgen组件<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <p>核心原因：Webhook 需要 TLS 证书</p>
-<div class="tab-panel" data-tab-group="R-tabs-295442c9990886e3d1ecbe884cac8765">
+<div class="tab-panel" data-tab-group="R-tabs-a02508489b464a878213cae4ec85bb04">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-5e8e512ee2b85884e417cfafaa264468" aria-expanded="true"
+      aria-controls="R-tab-id-1d10857786b829d6b7966f8ea250f7fb" aria-expanded="true"
       data-tab-item="R-tab-c24c58c661b0031ec2861f25eefcc249"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-295442c9990886e3d1ecbe884cac8765','R-tab-c24c58c661b0031ec2861f25eefcc249')"
+      onclick="switchTab('R-tabs-a02508489b464a878213cae4ec85bb04','R-tab-c24c58c661b0031ec2861f25eefcc249')"
     >
       <span class="tab-nav-text">部署流程关键点</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-5e8e512ee2b85884e417cfafaa264468"
+      id="R-tab-id-1d10857786b829d6b7966f8ea250f7fb"
       data-tab-item="R-tab-c24c58c661b0031ec2861f25eefcc249"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -526,21 +526,21 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>kubectl get secret ingress-nginx-admission -n ingress-nginx -o jsonpath<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;{.data.cert}&#39;</span> | base64 -d | openssl x509 -noout -dates</span></span></code></pre></div>
 <h3 id="小总结">小总结<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <p>默认有效时间为100年，不用担心这个证书的有效时间。</p>
-<div class="tab-panel" data-tab-group="R-tabs-5139b5311369eb94146b594dd087ea06">
+<div class="tab-panel" data-tab-group="R-tabs-30c1defeb12a7b992e3f2e07c4366867">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-8e36f87b1297354b7da21219218d25e4" aria-expanded="true"
+      aria-controls="R-tab-id-34a09d6c38687383e097457dfedc8c1e" aria-expanded="true"
       data-tab-item="R-tab-48a22aada0cebd8d5d42cc1123e9a43e"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-5139b5311369eb94146b594dd087ea06','R-tab-48a22aada0cebd8d5d42cc1123e9a43e')"
+      onclick="switchTab('R-tabs-30c1defeb12a7b992e3f2e07c4366867','R-tab-48a22aada0cebd8d5d42cc1123e9a43e')"
     >
       <span class="tab-nav-text">为什么需要 kube-webhook-certgen</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-8e36f87b1297354b7da21219218d25e4"
+      id="R-tab-id-34a09d6c38687383e097457dfedc8c1e"
       data-tab-item="R-tab-48a22aada0cebd8d5d42cc1123e9a43e"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -604,9 +604,9 @@
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797569302"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797569302" defer></script>
-    <script src="/js/theme.min.js?1797569302" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797822089"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797822089" defer></script>
+    <script src="/js/theme.min.js?1797822089" defer></script>
 
 <style>
     .highlight {

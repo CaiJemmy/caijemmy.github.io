@@ -401,6 +401,16 @@ var relearn_searchindex = [
   },
   {
     "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e kubernetes \u003e kubernetes 入门 \u003e 08、K8S调度管理",
+    "content": "跨命名空间的服务访问 服务在default命名空间，GatewayAPI在nginx-gateway命名空间，如何配置。\n​ gateway.yaml 1apiVersion: gateway.networking.k8s.io/v1 2kind: Gateway 3metadata: 4 name: web-gateway 5 namespace: nginx-gateway 6spec: 7 gatewayClassName: nginx 8 listeners: 9 - name: http 10 protocol: HTTP 11 port: 80 12 hostname: gateway.web.k8s.local 13 allowedRoutes: 14 namespaces: 15 from: All ​ httproute.yaml 1apiVersion: gateway.networking.k8s.io/v1 2kind: HTTPRoute 3metadata: 4 name: web-route 5 namespace: nginx-gateway 6spec: 7 parentRefs: 8 - name: web-gateway 9 namespace: nginx-gateway 10 hostnames: 11 - gateway.web.k8s.local 12 rules: 13 - matches: 14 - path: 15 type: PathPrefix 16 value: / 17 backendRefs: 18 - name: web-mynginx 19 namespace: default 20 port: 80 ​ referencegrant.yaml 1apiVersion: gateway.networking.k8s.io/v1beta1 2kind: ReferenceGrant 3metadata: 4 name: allow-web-mynginx 5 namespace: default # ← Service 所在的 namespace 6spec: 7 from: 8 - group: gateway.networking.k8s.io 9 kind: HTTPRoute 10 namespace: nginx-gateway # ← HTTPRoute 所在的 namespace 11 to: 12 - group: \"\" 13 kind: Service 14 name: web-mynginx # ← 允许引用这个 Service 如果不做这个授权，会报如下错误：\n1\u003chtml\u003e 2\u003chead\u003e\u003ctitle\u003e500 Internal Server Error\u003c/title\u003e\u003c/head\u003e 3\u003cbody\u003e 4\u003ccenter\u003e\u003ch1\u003e500 Internal Server Error\u003c/h1\u003e\u003c/center\u003e 5\u003chr\u003e\u003ccenter\u003enginx\u003c/center\u003e 6\u003c/body\u003e 7\u003c/html\u003e",
+    "description": "K8S调度管理之gatewayAPI。",
+    "tags": [
+      "K8S"
+    ],
+    "title": "08、K8S调度管理之gatewayAPI",
+    "uri": "/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/gatewayapi/index.html"
+  },
+  {
+    "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e kubernetes \u003e kubernetes 入门 \u003e 08、K8S调度管理",
     "content": "为什么需要部署 kube-webhook-certgen组件 核心原因：Webhook 需要 TLS 证书\n​ 部署流程关键点 1Kubernetes API Server 2 │ 3 ▼ 4需要验证 Ingress 对象是否合法 5 │ 6 ▼ 7调用 ValidatingWebhook 8（nginx-ingress-controller 提供） 9 │ 10 ▼ 11 问题：Webhook 必须用 HTTPS 通信 12 │ 13 ├─ Webhook 需要 TLS 证书 14 ├─ Webhook 需要 CA 证书 15 └─ API Server 需要验证证书 16 │ 17 ▼ 18解决方案：用 kube-webhook-certgen 生成和管理这些证书 nginx-ingress 中的两个关键组件 组件 职责 是否必需 原因 nginx-ingress-controller 处理 Ingress 资源，配置 Nginx 必需 核心功能 kube-webhook-certgen 生成和管理 Webhook 证书 必需 否则 Webhook 无法工作 什么是 ValidatingWebhook？ Webhook 的作用 名称 作用 nginx-ingress 中的用途 ValidatingWebhook 在创建/更新资源时验证对象 验证 Ingress 配置是否有效 MutatingWebhook 在创建/更新资源时修改对象 nginx-ingress 不用（只是验证） 创建 Ingress 时的完整流程 1用户执行：kubectl apply -f ingress.yaml 2 │ 3 ▼ 4Kubernetes API Server 收到请求 5 │ 6 ▼ 7API Server 调用 ValidatingWebhookConfiguration 8（这是在 nginx-ingress 安装时创建的） 9 │ 10 ▼ 11API Server 需要向 nginx-ingress-controller 发送 HTTPS 请求 12 │ 13 ▼ 14 关键问题： 15API Server 需要信任 nginx-ingress-controller 的证书 16 │ 17 ├─ nginx-ingress-controller 需要有 TLS 证书 18 ├─ 证书必须由某个 CA 签名 19 └─ API Server 必须知道这个 CA 是可信的 20 │ 21 ▼ 22如果 Webhook 证书缺失或无效： 23 API Server 无法与 Webhook 通信 24 Ingress 创建失败 25 错误信息：\"x509: certificate signed by unknown authority\" 26 │ 27 ▼ 28解决方案：kube-webhook-certgen 自动生成并配置证书 kube-webhook-certgen 具体做了什么？ kube-webhook-certgen 的 4 个工作步骤 步骤 操作 生成的产物 目的 1. 生成私钥 生成 RSA/ECDSA 密钥 tls.key Webhook 用于 HTTPS 通信 2. 生成证书 用私钥签名自签证书 tls.crt Webhook 展示给 API Server 3. 生成 CA 证书 生成 CA 根证书 ca.crt API Server 用来验证 Webhook 4. 配置 Webhook 把 CA 证书写入 ValidatingWebhookConfiguration caBundle 字段 API Server 知道信任这个证书 证书存储位置和用途 1kube-webhook-certgen Job 运行时： 2 3生成的文件： 4├─ /tmp/k8s-webhook-server/serving-certs/tls.key 5├─ /tmp/k8s-webhook-server/serving-certs/tls.crt 6└─ /tmp/k8s-webhook-server/serving-certs/ca.crt 7 8存储到 Kubernetes 资源： 9├─ Secret: nginx-ingress-admission 10│ ├─ tls.crt (用于 nginx-ingress-controller pod) 11│ ├─ tls.key (用于 nginx-ingress-controller pod) 12│ └─ ca.crt (备用) 13│ 14└─ ValidatingWebhookConfiguration: nginx-ingress-admission 15 ├─ caBundle: \u003cbase64 编码的 ca.crt\u003e 16 └─ 这样 API Server 就信任 Webhook 了 17 18流程： 19API Server 看到这个 caBundle 20 │ 21 ▼ 22API Server 把这个 CA 加入信任列表 23 │ 24 ▼ 25当 Webhook 证书出现时，API Server 验证它 26 │ 27 ▼ 28证书被信任，通信成功 没有 kube-webhook-certgen 会发生什么？ 场景 现象 错误日志 影响 完全不部署 Ingress 创建失败 webhook \"validate.nginx.ingress.kubernetes.io\" denied 无法创建 Ingress 证书过期 Ingress 间歇性失败 x509: certificate has expired 周期性故障 caBundle 为空 Ingress 创建失败 x509: certificate signed by unknown authority 无法创建 Ingress Secret 丢失 Pod 崩溃或无法启动 failed to load serving cert Webhook 无法运行 完整的部署流程示意 nginx-ingress 完整安装流程 1Step 1: 安装 nginx-ingress-controller Deployment 2 │ 3 ▼ 4Step 2: 运行 kube-webhook-certgen Job（一次性） 5 ├─ 生成 TLS 证书 6 ├─ 创建 Secret: nginx-ingress-admission 7 ├─ 创建 ValidatingWebhookConfiguration 8 └─ 在 caBundle 中填入 CA 证书（base64） 9 │ 10 ▼ 11Step 3: nginx-ingress-controller Pod 启动 12 ├─ 从 Secret 读取证书 13 ├─ 在端口 8443 监听 HTTPS 14 └─ 准备接收 Webhook 验证请求 15 │ 16 ▼ 17Step 4: 用户创建 Ingress 18 │ 19 ▼ 20API Server 触发 ValidatingWebhook 21 ├─ 读取 ValidatingWebhookConfiguration 中的 caBundle 22 ├─ 向 nginx-ingress-controller:8443 发送 HTTPS 请求 23 ├─ 验证证书（用 caBundle 中的 CA） 24 ├─ 证书有效，通信成功 25 └─ nginx-ingress-controller 返回验证结果 26 │ 27 ▼ 28API Server 创建 Ingress 对象 kube-webhook-certgen 的两种工作模式 模式 触发时间 职责 创建模式（create） 首次安装或证书不存在 生成新证书和 Secret 打补丁模式（patch） 每次 Pod 启动 更新 ValidatingWebhookConfiguration 中的 caBundle 代码示意：\n1# 创建阶段（Job） 2kube-webhook-certgen create \\ 3 --host=nginx-ingress-controller,nginx-ingress-controller.ingress-nginx.svc \\ 4 --namespace=ingress-nginx \\ 5 --secret-name=nginx-ingress-admission 6 7# 打补丁阶段（也是 Job） 8kube-webhook-certgen patch \\ 9 --webhook-name=nginx-ingress-admission \\ 10 --namespace=ingress-nginx \\ 11 --patch-mutating=false \\ 12 --patch-validating=true \\ 13 --secret-name=nginx-ingress-admission 常见问题排查 问题 检查命令 解决方案 Webhook 不工作 kubectl get validatingwebhookconfig 检查 caBundle 是否为空 证书过期 kubectl get secret nginx-ingress-admission -n ingress-nginx -o yaml 重新运行 kube-webhook-certgen Pod 无法启动 kubectl logs -n ingress-nginx \u003cpod\u003e 检查 Secret 是否存在 创建 Ingress 失败 kubectl describe ingress \u003cname\u003e 检查 Webhook 是否可用 检查证书的命令： 1# 1. 检查 Secret 是否存在 2kubectl get secret nginx-ingress-admission -n ingress-nginx 3 4# 2. 查看证书内容 5kubectl get secret nginx-ingress-admission -n ingress-nginx \\ 6 -o jsonpath='{.data.tls\\.crt}' | base64 -d | openssl x509 -text 7 8# 3. 检查 ValidatingWebhookConfiguration 中的 caBundle 9kubectl get validatingwebhookconfig nginx-ingress-admission -o yaml | \\ 10 grep -A 5 \"caBundle\" 11 12# 4. 验证证书是否有效 13kubectl get secret nginx-ingress-admission -n ingress-nginx \\ 14 -o jsonpath='{.data.tls\\.crt}' | base64 -d | \\ 15 openssl x509 -noout -dates 16 17# 默认有效时间为100年，不用担心这个证书的有效时间。 18kubectl get secret ingress-nginx-admission -n ingress-nginx -o jsonpath='{.data.cert}' | base64 -d | openssl x509 -noout -dates 小总结 默认有效时间为100年，不用担心这个证书的有效时间。\n​ 为什么需要 kube-webhook-certgen 1简单版本： 2API Server 需要 HTTPS 和证书来与 nginx-ingress 通信。 3kube-webhook-certgen 负责生成和配置这些证书。 4没有它，Webhook 无法工作，Ingress 无法创建。 5 6技术版本： 71. ValidatingWebhook 要求通过 HTTPS 通信 82. HTTPS 需要 TLS 证书 93. API Server 需要验证证书的有效性（用 CA 证书） 104. kube-webhook-certgen 自动生成所有必需的证书 115. 把证书存在 Secret 中，把 CA 写入 ValidatingWebhookConfiguration 126. 这样 API Server 和 nginx-ingress-controller 就可以安全通信了 nginx-ingress 中的完整资源清单\n1安装后会创建这些资源： 2 3# 1. Controller Deployment（你的核心组件） 4Deployment: nginx-ingress-controller 5 6# 2. Webhook 证书管理（由 kube-webhook-certgen 创建） 7Secret: nginx-ingress-admission 8 ├─ tls.crt（Webhook 证书） 9 ├─ tls.key（Webhook 私钥） 10 └─ ca.crt（CA 证书） 11 12ValidatingWebhookConfiguration: nginx-ingress-admission 13 └─ caBundle: \u003cbase64 CA 证书\u003e 14 15# 3. kube-webhook-certgen 本身（一次性 Job） 16Job: nginx-ingress-admission-create 17Job: nginx-ingress-admission-patch 18（通常运行一次后完成，然后就可以删除）",
     "description": "K8S调度管理之部署ingress-nginx的各种问题。",
     "tags": [
@@ -411,7 +421,7 @@ var relearn_searchindex = [
   },
   {
     "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e kubernetes \u003e kubernetes CKA备考",
-    "content": "",
+    "content": "gateway.web.k8s.local",
     "description": "Gateway API迁移",
     "tags": [
       "K8S"
@@ -428,6 +438,76 @@ var relearn_searchindex = [
     ],
     "title": "09、K8S集群管理",
     "uri": "/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/index.html"
+  },
+  {
+    "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e kubernetes \u003e kubernetes CKA备考",
+    "content": "解答步骤 1、登录答题节点 1ssh cka000010 2、检查两个namespace的标签 1k get ns 2 3student@k8s-master01:~/netpol$ k get ns backend frontend --show-labels 4NAME STATUS AGE LABELS 5backend Active 96d kubernetes.io/metadata.name=backend 6frontend Active 96d kubernetes.io/metadata.name=frontend 3、检查两个namespace下pod的标签 1student@k8s-master01:~/netpol$ k -n frontend get pod --show-labels 2NAME READY STATUS RESTARTS AGE LABELS 3frontend-7c5cd58db5-khtrn 1/1 Running 1 (17m ago) 25h app=frontend,pod-template-hash=7c5cd58db5 4student@k8s-master01:~/netpol$ k -n backend get pod --show-labels 5NAME READY STATUS RESTARTS AGE LABELS 6backend-6c8cf5f8f-mcpdm 1/1 Running 1 (17m ago) 25h app=backend,pod-template-hash=6c8cf5f8f 4、检查默认拒绝规则 1student@k8s-master01:~/netpol$ k -n backend get networkpolicies 2NAME POD-SELECTOR AGE 3default-deny-all \u003cnone\u003e 96d 4 5 6student@k8s-master01:~/netpol$ k -n backend get networkpolicies default-deny-all -o yaml 7apiVersion: networking.k8s.io/v1 8kind: NetworkPolicy 9metadata: 10 annotations: 11 kubectl.kubernetes.io/last-applied-configuration: | 12 {\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"NetworkPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"default-deny-all\",\"namespace\":\"backend\"},\"spec\":{\"podSelector\":{},\"policyTypes\":[\"Ingress\"]}} 13 creationTimestamp: \"2026-09-12T17:49:54Z\" 14 generation: 1 15 name: default-deny-all 16 namespace: backend 17 resourceVersion: \"2206\" 18 uid: 35fba96b-ac10-4a8d-ad61-2164390ecb8e 19spec: 20 podSelector: {} 21 policyTypes: 22 - Ingress 5、查看给定目录下的yaml文件 1student@k8s-master01:~/netpol$ cat netpol1.yaml 2apiVersion: networking.k8s.io/v1 3kind: NetworkPolicy 4metadata: 5 name: netpol-1 6 namespace: backend 7spec: 8 podSelector: {} 9 policyTypes: 10 - Ingress 11 ingress: 12 - from: 13 - namespaceSelector: 14 matchLabels: 15 kubernetes.io/metadata.name: frontend 16 17student@k8s-master01:~/netpol$ cat netpol2.yaml 18apiVersion: networking.k8s.io/v1 19kind: NetworkPolicy 20metadata: 21 name: netpol-2 22 namespace: backend 23spec: 24 podSelector: 25 matchLabels: 26 app: backend 27 policyTypes: 28 - Ingress 29 ingress: 30 - from: 31 - namespaceSelector: 32 matchLabels: 33 kubernetes.io/metadata.name: frontend 34 podSelector: 35 matchLabels: 36 app: frontend 37 38 39student@k8s-master01:~/netpol$ cat netpol3.yaml 40apiVersion: networking.k8s.io/v1 41kind: NetworkPolicy 42metadata: 43 name: netpol-3 44 namespace: backend 45spec: 46 podSelector: 47 matchLabels: 48 app: database 49 policyTypes: 50 - Ingress 51 ingress: 52 - from: 53 - namespaceSelector: 54 matchLabels: 55 kubernetes.io/metadata.name: frontend 56 podSelector: 57 matchLabels: 58 app: frontend 59 - ipBlock: 60 cidr: 10.0.0.0/24 只有2符合，1太宽泛了，所有pod都可以访问，3不正确，选择了database。\n1# 进行应用 2 3k apply -f netpol2.yaml 6、查看应用结果 1student@k8s-master01:~/netpol$ k -n backend get networkpolicies 2NAME POD-SELECTOR AGE 3default-deny-all \u003cnone\u003e 96d 4netpol-2 app=backend 11m 7、退出 1exit",
+    "description": "NetworkPolicy",
+    "tags": [
+      "K8S"
+    ],
+    "title": "10 NetworkPolicy",
+    "uri": "/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/10-networkpolicy/index.html"
+  },
+  {
+    "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e kubernetes \u003e kubernetes CKA备考",
+    "content": "解答步骤 1、登录答题节点 1ssh cka000011 2、检查cert-manager资源 1student@k8s-master01:~$ k -n cert-manager get pod 2NAME READY STATUS RESTARTS AGE 3cert-manager-765bdbdfdc-nthdb 1/1 Running 1 (31m ago) 25h 4cert-manager-cainjector-7f486bb48-gswgx 1/1 Running 2 (30m ago) 25h 5cert-manager-webhook-64d54fddf4-vqm5b 1/1 Running 1 (31m ago) 25h 3、获取crd列表（grep过滤出cert-manager） 1student@k8s-master01:~$ k get crd | grep cert-manager \u003e /home/student/resources.yaml 2student@k8s-master01:~$ cat resources.yaml 3certificaterequests.cert-manager.io 2026-09-12T17:50:39Z 4certificates.cert-manager.io 2026-09-12T17:50:39Z 5challenges.acme.cert-manager.io 2026-09-12T17:50:39Z 6clusterissuers.cert-manager.io 2026-09-12T17:50:39Z 7issuers.cert-manager.io 2026-09-12T17:50:39Z 8orders.acme.cert-manager.io 2026-09-12T17:50:39Z 4、获取certificate.spec.subject字段文档 1student@k8s-master01:~$ k explain certificate.spec.subject \u003e /home/student/subject.yaml 2student@k8s-master01:~$ cat subject.yaml 3GROUP: cert-manager.io 4KIND: Certificate 5VERSION: v1 6 7FIELD: subject \u003cObject\u003e 8 9 10DESCRIPTION: 11 Requested set of X509 certificate subject attributes. More info: 12 https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.2.6 13 The common name attribute is specified separately in the `commonName` 14 field. Cannot be set if the `literalSubject` field is set. 15 16FIELDS: 17 countries \u003c[]string\u003e 18 Countries to be used on the Certificate. 19 20 localities \u003c[]string\u003e 21 Cities to be used on the Certificate. 22 23 organizationalUnits \u003c[]string\u003e 24 Organizational Units to be used on the Certificate. 25 26 organizations \u003c[]string\u003e 27 Organizations to be used on the Certificate. 28 29 postalCodes \u003c[]string\u003e 30 Postal codes to be used on the Certificate. 31 32 provinces \u003c[]string\u003e 33 State/Provinces to be used on the Certificate. 34 35 serialNumber \u003cstring\u003e 36 Serial number to be used on the Certificate. 37 38 streetAddresses \u003c[]string\u003e 39 Street addresses to be used on the Certificate. 5、退出 1exit",
+    "description": "定制资源定义CRD",
+    "tags": [
+      "K8S"
+    ],
+    "title": "11 定制资源定义CRD",
+    "uri": "/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/11-%E5%AE%9A%E5%88%B6%E8%B5%84%E6%BA%90%E5%AE%9A%E4%B9%89crd/index.html"
+  },
+  {
+    "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e kubernetes \u003e kubernetes CKA备考",
+    "content": "解答步骤 1、登录答题节点 1ssh cka000012 2、查看configmap内容 1student@k8s-master01:~$ k -n nginx-static get configmaps nginx-config -o yaml 2apiVersion: v1 3data: 4 nginx.conf: | 5 server { 6 listen 80; 7 server_name web.k8snginx.local; 8 ssl_protocols TLSv1 TLSv1.1; 9 root /usr/share/nginx/html; 10 } 11kind: ConfigMap 12metadata: 13 annotations: 14 kubectl.kubernetes.io/last-applied-configuration: | 15 {\"apiVersion\":\"v1\",\"data\":{\"nginx.conf\":\"server {\\n listen 80;\\n server_name web.k8snginx.local;\\n ssl_protocols TLSv1.2 TLSv1.3;\\n root /usr/share/nginx/html;\\n}\\n\"},\"kind\":\"ConfigMap\",\"metadata\":{\"annotations\":{},\"creationTimestamp\":\"2026-09-12T17:49:53Z\",\"name\":\"nginx-config\",\"namespace\":\"nginx-static\",\"resourceVersion\":\"2133\",\"uid\":\"cb47fe37-42e0-4634-b0a5-00ec550bb4fa\"}} 16 creationTimestamp: \"2026-09-12T17:49:53Z\" 17 name: nginx-config 18 namespace: nginx-static 19 resourceVersion: \"296978\" 20 uid: cb47fe37-42e0-4634-b0a5-00ec550bb4fa 3、修改TLS协议版本 1k -n nginx-static edit configmaps nginx-config 2 3# ssl_protocols TLSv1 TLSv1.1; 修改为 ssl_protocols TLSv1.2 TLSv1.3; 4、第二次修改，添加 immutable: true 1k -n nginx-static edit configmaps nginx-config 2 3... 4immutable: true 5kind: ConfigMap 5、重启nginx-static Deployment使新配置生效 1kubectl rollout restart deployment nginx-static -n nginx-static 2# deployment.apps/nginx-static restarted 6、检查，确保pod running 1kubectl get pods -n nginx-static 2# NAME READY STATUS RESTARTS AGE 3# nginx-static-76d89795dc-jt5jn 1/1 Running 0 3s 4 5curl -k --tls-max 1.2 https://web.k8snginx.local # 考试时题目会给测试命令 7、退出 1exit",
+    "description": "ConfigMap",
+    "tags": [
+      "K8S"
+    ],
+    "title": "12 ConfigMap",
+    "uri": "/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/12-configmap/index.html"
+  },
+  {
+    "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e kubernetes \u003e kubernetes CKA备考",
+    "content": "参考链接：https://archive-os-3-28.netlify.app/calico/3.28/getting-started/kubernetes/quickstart/\n解答步骤 1、登录答题节点 1ssh cka000013 2、下载并创建calico 1kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.5/manifests/tigera-operator.yaml 3、部署calico自定义资源 1kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.5/manifests/custom-resources.yaml 2 3# 根据参考文档进行部署 4、检查，确保pod running 1k get all -A | grep calico 5、退出 1exit",
+    "description": "Calino CNI 安装",
+    "tags": [
+      "K8S"
+    ],
+    "title": "13 Calino CNI 安装",
+    "uri": "/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/13-calico-cni%E5%AE%89%E8%A3%85/index.html"
+  },
+  {
+    "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e kubernetes \u003e kubernetes CKA备考",
+    "content": "解答步骤 1、登录答题节点 1ssh cka000014 2、查看故障现象 1student@k8s-master01:~$ k -n relative-fawn get all 2NAME READY STATUS RESTARTS AGE 3pod/wordpress-c977876d5-kd6k8 0/1 Pending 0 95d 4pod/wordpress-c977876d5-lfwfx 0/1 Pending 0 96d 5pod/wordpress-c977876d5-szcl2 0/1 Pending 0 96d 6 7NAME READY UP-TO-DATE AVAILABLE AGE 8deployment.apps/wordpress 0/3 3 0 96d 9 10NAME DESIRED CURRENT READY AGE 11replicaset.apps/wordpress-c977876d5 3 3 0 96d 3、将 Deployment 缩放为0个副本 1k -n relative-fawn scale deployment wordpress --replicas=0 2 3 4student@k8s-master01:~$ k -n relative-fawn get all 5NAME READY UP-TO-DATE AVAILABLE AGE 6deployment.apps/wordpress 0/0 0 0 96d 7 8NAME DESIRED CURRENT READY AGE 9replicaset.apps/wordpress-c977876d5 0 0 0 96d 4、检查node资源情况 1student@k8s-master01:~$ k -n relative-fawn get node 2NAME STATUS ROLES AGE VERSION 3k8s-master01 Ready control-plane 96d v1.36.4 4k8s-worker01 Ready \u003cnone\u003e 96d v1.36.4 5 6 7student@k8s-master01:~$ k -n relative-fawn describe node k8s-master01 | grep -i -A 5 taint 8Taints: node-role.kubernetes.io/control-plane:NoSchedule 9Unschedulable: false 10Lease: 11 HolderIdentity: k8s-master01 12 AcquireTime: \u003cunset\u003e 13 RenewTime: Fri, 18 Dec 2026 22:41:31 +0800 14 15 16student@k8s-master01:~$ k -n relative-fawn describe node k8s-worker01 | egrep -A 5 -i 'cpu:|taint' 17Taints: \u003cnone\u003e 18Unschedulable: false 19Lease: 20 HolderIdentity: k8s-worker01 21 AcquireTime: \u003cunset\u003e 22 RenewTime: Fri, 18 Dec 2026 22:43:24 +0800 23-- 24 cpu: 4 25 ephemeral-storage: 102626232Ki 26 hugepages-1Gi: 0 27 hugepages-2Mi: 0 28 memory: 3868Mi 29 pods: 110 30-- 31 cpu: 4 32 ephemeral-storage: 94580335255 33 hugepages-1Gi: 0 34 hugepages-2Mi: 0 35 memory: 3768Mi 36 pods: 110 5、查看Deployment的资源要求 1k -n relative-fawn get deployment wordpress -o yaml 2 3... 4 spec: 5 containers: 6 - image: wordpress:6.5-apache 7 imagePullPolicy: IfNotPresent 8 name: wordpress 9 resources: 10 requests: 11 cpu: \"2\" 12 memory: 4Gi 6、更改资源请求 1k -n relative-fawn edit deployment wordpress 2 3resources: 4 requests: 5 cpu: 80m 6 memory: 200Mi 7、将副本恢复为3个 1k -n relative-fawn scale deployment wordpress --replicas=3 2 3student@k8s-master01:~$ k -n relative-fawn get all 4NAME READY STATUS RESTARTS AGE 5pod/wordpress-659b94dbdf-458d7 0/1 ContainerCreating 0 53s 6pod/wordpress-659b94dbdf-bsllr 0/1 ContainerCreating 0 52s 7pod/wordpress-659b94dbdf-hwnr7 0/1 ContainerCreating 0 52s 8 9NAME READY UP-TO-DATE AVAILABLE AGE 10deployment.apps/wordpress 0/3 3 0 96d 11 12NAME DESIRED CURRENT READY AGE 13replicaset.apps/wordpress-659b94dbdf 3 3 0 2m30s 14replicaset.apps/wordpress-c977876d5 0 0 0 96d 8、可选，清理僵尸pod 1k -n relative-fawn delete replicaset.apps/wordpress-c977876d5 9、退出 1exit",
+    "description": "resources cpu 和memory",
+    "tags": [
+      "K8S"
+    ],
+    "title": "14 resources cpu 和memory",
+    "uri": "/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/14-resources-cpu-%E5%92%8Cmemory/index.html"
+  },
+  {
+    "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e kubernetes \u003e kubernetes CKA备考",
+    "content": "解答步骤 这个很难练习，其他账户无权限看root用户的配置文件，需要sudo提权。\n1、登录答题节点 1ssh cka000015 2、修复故障现象 1# 第 15 题 —— 用 sudo sed -i 替代题目的 sudo -i 和 vim： 2 3ssh cka000015 4sh etcd-set.sh # 内部就是 sudo sed，白名单允许 5sudo sed -i 's|etcd-servers=https://192.168.18.111:2379|etcd-servers=https://127.0.0.1:2379|' /etc/kubernetes/manifests/kube-apiserver.yaml 6sudo systemctl restart kubelet 7sudo sed -i 's/cpu: 4/cpu: 100m/' /etc/kubernetes/manifests/kube-scheduler.yaml 8kubectl get nodes \u0026\u0026 kubectl -n kube-system get pod 9 10（systemctl daemon-reload 静态 Pod 不需要，可省） 3 9、退出 1exit",
+    "description": "etcd 修复",
+    "tags": [
+      "K8S"
+    ],
+    "title": "15 etcd 修复",
+    "uri": "/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/15-etcd-%E4%BF%AE%E5%A4%8D/index.html"
+  },
+  {
+    "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e kubernetes \u003e kubernetes CKA备考",
+    "content": "解答步骤 1、登录答题节点 1ssh cka000016 2、在student用户下安装并启动服务 1sudo dpkg -i /home/student/cri-dockerd_0.3.6.3-0.ubuntu-jammy_amd64.deb 2sudo systemctl enable --now cri-docker 3sudo systemctl status cri-docker 4# ● cri-docker.service - CRI Interface for Docker Application Container Engine 5# Active: active (running) ... 3、配置系统参数 1# 第 16 题 —— deb 文件名变了，sysctl 用 tee 替代 vim： 2 3ssh cka000016 4sudo dpkg -i /home/student/cri-dockerd_0.3.26.3-0.ubuntu-noble_amd64.deb 5sudo systemctl enable --now cri-docker 6sudo systemctl status cri-docker 7echo \"net.bridge.bridge-nf-call-iptables = 1\" | sudo tee -a /etc/sysctl.conf 8echo \"net.ipv6.conf.all.forwarding = 1\" | sudo tee -a /etc/sysctl.conf 9echo \"net.ipv4.ip_forward = 1\" | sudo tee -a /etc/sysctl.conf 10echo \"net.netfilter.nf_conntrack_max = 131072\" | sudo tee -a /etc/sysctl.conf 11sudo sysctl -p 4、退出 1exit",
+    "description": "cri dockerd",
+    "tags": [
+      "K8S"
+    ],
+    "title": "16 cri dockerd",
+    "uri": "/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/16-cri-dockerd/index.html"
   },
   {
     "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e Linux \u003e Linux 网络 \u003e Linux安全防火墙 \u003e netfilter/iptables",
@@ -535,7 +615,7 @@ var relearn_searchindex = [
   },
   {
     "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e Docker",
-    "content": "可直接下载 ​ 镜像列表 1docker pull willdockerhub/nfs-subdir-external-provisioner:v4.0.2",
+    "content": "可直接下载 ​ 镜像列表 1docker pull willdockerhub/nfs-subdir-external-provisioner:v4.0.2 2 3 4docker pull ghcr.nju.edu.cn/nginx/nginx-gateway-fabric/nginx:edge 1# linux科学上网 2curl -O https://raw.githubusercontent.com/angristan/wireguard-install/master/wireguard-install.sh 3chmod +x wireguard-install.sh 4./wireguard-install.sh 5 6# https://github.com/angristan/wireguard-install",
     "description": "科学下载镜像。",
     "tags": [
       "Docker"
@@ -582,6 +662,16 @@ var relearn_searchindex = [
     ],
     "title": "虚拟网络设备",
     "uri": "/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/linux/linux%E7%BD%91%E7%BB%9C/%E8%99%9A%E6%8B%9F%E7%BD%91%E7%BB%9C%E8%AE%BE%E5%A4%87/index.html"
+  },
+  {
+    "breadcrumb": "暮鼓晨钟 \u003e 日常拾趣 \u003e 日常感悟 \u003e 感悟",
+    "content": "嘴不严（啥都说），只有看清人性，才能心死而道生。 没心眼：把谁都当好人。要信人性别信人，善恶两手准备，佛心加手段，才能无我利他。 心太软：谁求都答应，容易被拿捏。道德感太强反成枷锁，该放下就放下。 太实在：被人卖了还帮人数钱。 说什么都信：把相信等同于等靠要，能掌控的人才信，掌控不了就不信。 没脑子：同一个坑跳十次，从不吸取教训。根子在文化属性，强者是掠夺，弱者是被掠夺。变强的第一步，是先承认自己弱。 一句话：学人性，体认知，都是为了更好生存。",
+    "description": "蠢的等级，一级比一级蠢。",
+    "tags": [
+      "感悟"
+    ],
+    "title": "蠢的等级",
+    "uri": "/%E6%97%A5%E5%B8%B8%E6%8B%BE%E8%B6%A3/%E6%97%A5%E5%B8%B8%E6%84%9F%E6%82%9F/%E6%84%9F%E6%82%9F/%E8%A0%A2%E7%9A%84%E7%AD%89%E7%BA%A7/index.html"
   },
   {
     "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e Linux \u003e Linux之文件处理",
@@ -1061,7 +1151,7 @@ var relearn_searchindex = [
   },
   {
     "breadcrumb": "暮鼓晨钟 \u003e 程序员技能 \u003e kubernetes",
-    "content": "01 hpa自动扩缩容\nhpa自动扩缩容\n02 Ingress\nIngress\n03 Sidecar边车容器\nSidecar边车容器\n04 StorageClass\nStorageClass\n05 Service（Nodeport）\nService\n06 Pod优先级\nPod优先级\n07 Argo CD（Helm安装）\nArgo CD（Helm安装）\n08 PVC\nPVC\n09 Gateway API迁移\nGateway API迁移",
+    "content": "01 hpa自动扩缩容\nhpa自动扩缩容\n02 Ingress\nIngress\n03 Sidecar边车容器\nSidecar边车容器\n04 StorageClass\nStorageClass\n05 Service（Nodeport）\nService\n06 Pod优先级\nPod优先级\n07 Argo CD（Helm安装）\nArgo CD（Helm安装）\n08 PVC\nPVC\n09 Gateway API迁移\nGateway API迁移\n10 NetworkPolicy\nNetworkPolicy\n11 定制资源定义CRD\n定制资源定义CRD\n12 ConfigMap\nConfigMap\n13 Calino CNI 安装\nCalino CNI 安装\n14 resources cpu 和memory\nresources cpu 和memory\n15 etcd 修复\netcd 修复\n16 cri dockerd\ncri dockerd",
     "description": "CKA考试复习。",
     "tags": [],
     "title": "kubernetes CKA备考",
@@ -1279,7 +1369,7 @@ var relearn_searchindex = [
   },
   {
     "breadcrumb": "暮鼓晨钟 \u003e 日常拾趣 \u003e 日常感悟",
-    "content": "聪明、听话、努力\n一般孩子不可能同时具备的3个优点。\n面子，最没用的东西\n面子其实是一个人最难放下，却又最没用的东西。\n穷困潦倒的感悟\n人的眼里为什么只有钱。",
+    "content": "聪明、听话、努力\n一般孩子不可能同时具备的3个优点。\n蠢的等级\n蠢的等级，一级比一级蠢。\n面子，最没用的东西\n面子其实是一个人最难放下，却又最没用的东西。\n穷困潦倒的感悟\n人的眼里为什么只有钱。",
     "description": "记录日常感悟、生活感悟。",
     "tags": [],
     "title": "感悟",

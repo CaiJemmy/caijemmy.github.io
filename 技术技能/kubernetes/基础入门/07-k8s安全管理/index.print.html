@@ -23,27 +23,27 @@
     <title>07、K8S安全管理 :: 暮鼓晨钟</title>
     <link href="https://caijemmy.github.io/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/index.html" rel="canonical" type="text/html" title="07、K8S安全管理 :: 暮鼓晨钟">
     <link href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/index.xml" rel="alternate" type="application/rss+xml" title="07、K8S安全管理 :: 暮鼓晨钟">
-    <link href="/images/favicon.png?1797569302" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1797569302" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1797569302" defer></script>
-    <script src="/js/search-lunr.min.js?1797569302" defer></script>
-    <script src="/js/search.min.js?1797569302" defer></script>
+    <link href="/images/favicon.png?1797822089" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797822089" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797822089" defer></script>
+    <script src="/js/search-lunr.min.js?1797822089" defer></script>
+    <script src="/js/search.min.js?1797822089" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1797569302";
+      window.relearn.index_js_url="/searchindex.en.js?1797822089";
     </script>
-    <script src="/js/lunr/lunr.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1797569302" defer></script>
-    <script src="/js/lunr/lunr.zh.min.js?1797569302" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.zh.min.js?1797822089" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['zh'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1797569302" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797569302" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797569302" rel="stylesheet">
-    <link href="/css/theme.min.css?1797569302" rel="stylesheet">
-    <link href="/css/format-print.min.css?1797569302" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797822089" rel="stylesheet">
+    <link href="/css/theme.min.css?1797822089" rel="stylesheet">
+    <link href="/css/format-print.min.css?1797822089" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -92,7 +92,7 @@
       window.relearn.initVariant();
       window.relearn.markVariant();
     </script>
-    <link href="/css/custom.css?1797569302" rel="stylesheet">
+    <link href="/css/custom.css?1797822089" rel="stylesheet">
   </head>
   <body class="mobile-support print" data-origin="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/index.html">
     <div id="R-body" class="default-animation">
@@ -184,8 +184,8 @@
 <p>这一节，我们从 基础知识、认证流程、小结 三个方面来学习。</p>
 <p><strong>基础知识</strong></p>
 <p>资源操作</p>
-<p><a href="#R-image-5bfedf9175cfd5b0e424266af930ca86" class="lightbox-link"><img alt="image-20220722144813760" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722144813760.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-5bfedf9175cfd5b0e424266af930ca86"><img alt="image-20220722144813760" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722144813760.png"></a></p>
+<p><a href="#R-image-b422caeb6e9eef2d702c1f5bc524e67b" class="lightbox-link"><img alt="image-20220722144813760" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722144813760.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-b422caeb6e9eef2d702c1f5bc524e67b"><img alt="image-20220722144813760" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722144813760.png"></a></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>用户访问k8s业务应用的流程<span style="color:#960050;background-color:#1e0010">：</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>    方法一<span style="color:#960050;background-color:#1e0010">：</span>无需api_server认证            dashboard --&gt; service --&gt; pod
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>        用户 -- ingress|service -- pod
@@ -195,8 +195,8 @@
 <p>简介</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>对APIServer的访问一般都要经过的三个步骤<span style="color:#960050;background-color:#1e0010">，</span>认证(Authn)+授权(Authz)<span style="color:#960050;background-color:#1e0010">、</span>准入控制(Admission)<span style="color:#960050;background-color:#1e0010">，</span>它也能在一定程度上提高安全性<span style="color:#960050;background-color:#1e0010">，</span>不过更多是资源管理方面的作用<span style="color:#960050;background-color:#1e0010">。</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>注意<span style="color:#960050;background-color:#1e0010">：</span>认证和授权功能都是以插件化的方式来实现的<span style="color:#960050;background-color:#1e0010">，</span>这样可以最大化的用户自定义效果<span style="color:#960050;background-color:#1e0010">。</span></span></span></code></pre></div>
-<p><a href="#R-image-86500c96287b47871e4df40a5cdd3fc6" class="lightbox-link"><img alt="1633439274496" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/1633439274496.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-86500c96287b47871e4df40a5cdd3fc6"><img alt="1633439274496" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/1633439274496.png"></a></p>
+<p><a href="#R-image-c443c46ec07dbc2464c6fca0c6f21664" class="lightbox-link"><img alt="1633439274496" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/1633439274496.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-c443c46ec07dbc2464c6fca0c6f21664"><img alt="1633439274496" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/1633439274496.png"></a></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>认证<span style="color:#f92672">(</span>Authn<span style="color:#f92672">)</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>	对用户身份进行基本的认证，只允许被当前系统许可的人进入集群内部     K8S用户管理
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>授权<span style="color:#f92672">(</span>Authz<span style="color:#f92672">)</span>
@@ -256,8 +256,8 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>	比如操作的对象是否存在依赖关系<span style="color:#960050;background-color:#1e0010">、</span>被操作的对象是否能够增删改查等限制<span style="color:#960050;background-color:#1e0010">。</span></span></span></code></pre></div>
 <p><strong>对象梳理</strong></p>
 <p>资源对象</p>
-<p><a href="#R-image-aac9d007324a6297a8f5b2d3e42d6cd4" class="lightbox-link"><img alt="image-20220715012035435" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220715012035435.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-aac9d007324a6297a8f5b2d3e42d6cd4"><img alt="image-20220715012035435" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220715012035435.png"></a></p>
+<p><a href="#R-image-c3170461f3f63a7314a75d1609484e85" class="lightbox-link"><img alt="image-20220715012035435" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220715012035435.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-c3170461f3f63a7314a75d1609484e85"><img alt="image-20220715012035435" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220715012035435.png"></a></p>
 <p>对象简介</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>认证对象<span style="color:#960050;background-color:#1e0010">：</span>SA<span style="color:#960050;background-color:#1e0010">、</span>token
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>授权对象<span style="color:#960050;background-color:#1e0010">：</span>Role<span style="color:#960050;background-color:#1e0010">、</span>ClusterRole<span style="color:#960050;background-color:#1e0010">、</span>RoleBinding<span style="color:#960050;background-color:#1e0010">、</span>ClusterRoleBinding
@@ -368,21 +368,21 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span><span style="color:#75715e"># selfsubjectaccessreviews.authorization.k8s.io  [create]</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span><span style="color:#75715e"># selfsubjectrulesreviews.authorization.k8s.io   [create]</span></span></span></code></pre></div>
 <p><strong>所以POD内容器要调用API_SERVER时，需要提前做Role 和 RoleBinding。</strong></p>
-<div class="tab-panel" data-tab-group="R-tabs-093edf7a9ad83d9b8046d4ae280e9048">
+<div class="tab-panel" data-tab-group="R-tabs-759b813329099cfcef89ca9b7c7ad0c0">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-ffa3b6a703a40c962bcac75a1f952014" aria-expanded="true"
+      aria-controls="R-tab-id-e06036cbb849041ed243f56f372ed056" aria-expanded="true"
       data-tab-item="R-tab-44173921ebf499d88688d4fbce24c9f8"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-093edf7a9ad83d9b8046d4ae280e9048','R-tab-44173921ebf499d88688d4fbce24c9f8')"
+      onclick="switchTab('R-tabs-759b813329099cfcef89ca9b7c7ad0c0','R-tab-44173921ebf499d88688d4fbce24c9f8')"
     >
       <span class="tab-nav-text">SA 创建时，Kubernetes 自动执行的步骤</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-ffa3b6a703a40c962bcac75a1f952014"
+      id="R-tab-id-e06036cbb849041ed243f56f372ed056"
       data-tab-item="R-tab-44173921ebf499d88688d4fbce24c9f8"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -416,29 +416,29 @@
       </div>
     </div>
   </div>
-</div><p><a href="#R-image-26088b7de380898013fd5187084e4122" class="lightbox-link"><img alt="image-20261203160145118" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261203160145118.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-26088b7de380898013fd5187084e4122"><img alt="image-20261203160145118" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261203160145118.png"></a></p>
+</div><p><a href="#R-image-357cc4c7b3da66489a0dfab60d541763" class="lightbox-link"><img alt="image-20261203160145118" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261203160145118.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-357cc4c7b3da66489a0dfab60d541763"><img alt="image-20261203160145118" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261203160145118.png"></a></p>
 <p><strong>UA实践</strong></p>
 <p>简介</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>	所谓的UA其实就是我们平常做CA时候的基本步骤，主要包括如下几步
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>	<span style="color:#ae81ff">1</span> 创建私钥文件
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>    <span style="color:#ae81ff">2</span> 基于私钥文件创建证书签名请求
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>    <span style="color:#ae81ff">3</span> 基于私钥和签名请求生成证书文件</span></span></code></pre></div>
-<div class="tab-panel" data-tab-group="R-tabs-28af35bb5b817876e2e2e9f5cbaa1237">
+<div class="tab-panel" data-tab-group="R-tabs-71c34a1986eacd8fc291c243235496f9">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-619112d5265d84367816242bf4b20611" aria-expanded="true"
+      aria-controls="R-tab-id-f3dd34ea296e541eae3d81ffbd865bc4" aria-expanded="true"
       data-tab-item="R-tab-fccd2eec3c0440749adb7cb5f6e8e2a4"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-28af35bb5b817876e2e2e9f5cbaa1237','R-tab-fccd2eec3c0440749adb7cb5f6e8e2a4')"
+      onclick="switchTab('R-tabs-71c34a1986eacd8fc291c243235496f9','R-tab-fccd2eec3c0440749adb7cb5f6e8e2a4')"
     >
       <span class="tab-nav-text">1 创建私钥文件</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-619112d5265d84367816242bf4b20611"
+      id="R-tab-id-f3dd34ea296e541eae3d81ffbd865bc4"
       data-tab-item="R-tab-fccd2eec3c0440749adb7cb5f6e8e2a4"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -453,21 +453,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-05779f5888d94ea942e384aea19367af">
+</div><div class="tab-panel" data-tab-group="R-tabs-f9a79e9b05486593c639560026413ab6">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-db19ae2b98307cc04e4f1ede499a16e3" aria-expanded="true"
+      aria-controls="R-tab-id-1f840da9a6915175c79672922d79f03c" aria-expanded="true"
       data-tab-item="R-tab-391d9c62ba0d77a13089a6abbae9e59d"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-05779f5888d94ea942e384aea19367af','R-tab-391d9c62ba0d77a13089a6abbae9e59d')"
+      onclick="switchTab('R-tabs-f9a79e9b05486593c639560026413ab6','R-tab-391d9c62ba0d77a13089a6abbae9e59d')"
     >
       <span class="tab-nav-text">2 签名请求</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-db19ae2b98307cc04e4f1ede499a16e3"
+      id="R-tab-id-1f840da9a6915175c79672922d79f03c"
       data-tab-item="R-tab-391d9c62ba0d77a13089a6abbae9e59d"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -514,21 +514,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-8a8695cd25868191b7f6d214bba7bfda">
+</div><div class="tab-panel" data-tab-group="R-tabs-b5e8eacd846b98f97644159d9b086dba">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-dc76386fd81bc4e8b845a72f77f6bfae" aria-expanded="true"
+      aria-controls="R-tab-id-4105d2a325b1a516d826c41bb99e77bd" aria-expanded="true"
       data-tab-item="R-tab-9a674e48752708a55e9b73fa550ffc67"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-8a8695cd25868191b7f6d214bba7bfda','R-tab-9a674e48752708a55e9b73fa550ffc67')"
+      onclick="switchTab('R-tabs-b5e8eacd846b98f97644159d9b086dba','R-tab-9a674e48752708a55e9b73fa550ffc67')"
     >
       <span class="tab-nav-text">3 生成证书</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-dc76386fd81bc4e8b845a72f77f6bfae"
+      id="R-tab-id-4105d2a325b1a516d826c41bb99e77bd"
       data-tab-item="R-tab-9a674e48752708a55e9b73fa550ffc67"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -554,21 +554,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-b373f349642154dbc5675ca0358e00b9">
+</div><div class="tab-panel" data-tab-group="R-tabs-572796e131827a141576165b6d91a265">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-361934876bdca5df2431ecafda0f8944" aria-expanded="true"
+      aria-controls="R-tab-id-39e3761aa6b881cc65ecf3effd4636d9" aria-expanded="true"
       data-tab-item="R-tab-9c0e346499676e73c1ee82f936918b6d"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-b373f349642154dbc5675ca0358e00b9','R-tab-9c0e346499676e73c1ee82f936918b6d')"
+      onclick="switchTab('R-tabs-572796e131827a141576165b6d91a265','R-tab-9c0e346499676e73c1ee82f936918b6d')"
     >
       <span class="tab-nav-text">提取信息效果</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-361934876bdca5df2431ecafda0f8944"
+      id="R-tab-id-39e3761aa6b881cc65ecf3effd4636d9"
       data-tab-item="R-tab-9c0e346499676e73c1ee82f936918b6d"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -593,8 +593,8 @@
 <p><strong>config基础</strong></p>
 <p>简介</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>	根据我们之前对kubernetes集群的了解<span style="color:#960050;background-color:#1e0010">，</span>我们主要是通过config文件来进入到kubernetes集群内部的<span style="color:#960050;background-color:#1e0010">，</span>然后具有操作相关资源的权限<span style="color:#960050;background-color:#1e0010">。</span></span></span></code></pre></div>
-<p><a href="#R-image-1820a5ab87b6f284fe55b8592a681a02" class="lightbox-link"><img alt="image-20220722152956452" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722152956452.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-1820a5ab87b6f284fe55b8592a681a02"><img alt="image-20220722152956452" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722152956452.png"></a></p>
+<p><a href="#R-image-9a7ccb0b8084aa7f0d1a59124184526d" class="lightbox-link"><img alt="image-20220722152956452" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722152956452.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-9a7ccb0b8084aa7f0d1a59124184526d"><img alt="image-20220722152956452" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722152956452.png"></a></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>在config文件内部主要做了四件事情<span style="color:#960050;background-color:#1e0010">：</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>	<span style="color:#ae81ff">1</span> 创建登录k8s集群的用户
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>		基于证书和秘钥信息创建用户
@@ -688,22 +688,22 @@
 <p>这一节，我们从 基础知识、Role实践、clusterRole实践、小结 四个方面来学习。</p>
 <p><strong>基础知识</strong></p>
 <p>授权场景</p>
-<p><a href="#R-image-b76381e930c0d674b184b3962f60acf3" class="lightbox-link"><img alt="image-20220722152956452" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722152956452.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-b76381e930c0d674b184b3962f60acf3"><img alt="image-20220722152956452" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722152956452.png"></a></p>
+<p><a href="#R-image-68b9248675ee1dc3d74fe2510f522664" class="lightbox-link"><img alt="image-20220722152956452" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722152956452.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-68b9248675ee1dc3d74fe2510f522664"><img alt="image-20220722152956452" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722152956452.png"></a></p>
 <p>授权机制</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>	RBAC使用rbac.authorization.k8s.io API Group 来实现授权决策<span style="color:#960050;background-color:#1e0010">，</span>允许管理员通过 Kubernetes API 动态配置策略<span style="color:#960050;background-color:#1e0010">，</span>要启用RBAC<span style="color:#960050;background-color:#1e0010">，</span>需要在 apiserver 中添加参数--authorization-mode=RBAC<span style="color:#960050;background-color:#1e0010">，</span>kubeadm安装的集群默认开启了RBAC<span style="color:#960050;background-color:#1e0010">，</span>我们可以通过查看 Master 节点上 apiserver 的静态Pod定义文件<span style="color:#960050;background-color:#1e0010">：</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>[root@kubernetes-master1 ~]<span style="color:#75715e"># grep authorization-mode /etc/kubernetes/manifests/kube-apiserver.yaml</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>    - --authorization-mode=Node,RBAC</span></span></code></pre></div>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>	Kubernetes的基本特性就是它的所有资源对象都是模型化的 API 对象<span style="color:#960050;background-color:#1e0010">，</span>我们可以基于api-server对各种资源进行增<span style="color:#960050;background-color:#1e0010">、</span>删<span style="color:#960050;background-color:#1e0010">、</span>改<span style="color:#960050;background-color:#1e0010">、</span>查等操作<span style="color:#960050;background-color:#1e0010">，</span>但是这些操作涉及到的不仅仅是资源本身和动作<span style="color:#960050;background-color:#1e0010">，</span>而且还涉及到资源和动作之间的内容<span style="color:#960050;background-color:#1e0010">，</span>比如api的分组版本和资源和api的关联即权限授权等<span style="color:#960050;background-color:#1e0010">。</span></span></span></code></pre></div>
 <p>授权</p>
-<p><a href="#R-image-ff1facc59d986acf24209c59c8e935dc" class="lightbox-link"><img alt="1633487979722" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/1633487979722.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-ff1facc59d986acf24209c59c8e935dc"><img alt="1633487979722" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/1633487979722.png"></a></p>
+<p><a href="#R-image-9669cf4a1d380780e391489053f5ecfe" class="lightbox-link"><img alt="1633487979722" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/1633487979722.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-9669cf4a1d380780e391489053f5ecfe"><img alt="1633487979722" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/1633487979722.png"></a></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>	所谓的授权<span style="color:#960050;background-color:#1e0010">，</span>其实指的是<span style="color:#960050;background-color:#1e0010">，</span>将某些subject对象赋予执行某些资源动作的权限<span style="color:#960050;background-color:#1e0010">。</span>我们有时候会将其称为Group(权限组)<span style="color:#960050;background-color:#1e0010">，</span>而这个组其实是有两部分组成<span style="color:#960050;background-color:#1e0010">：</span>组名和组关联(也称绑定)<span style="color:#960050;background-color:#1e0010">。</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>简单来说<span style="color:#960050;background-color:#1e0010">：</span>所谓的授权<span style="color:#960050;background-color:#1e0010">，</span>其实是为用户授予xx角色
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>	关于kubernetes的授权属性<span style="color:#960050;background-color:#1e0010">，</span>主要包括如下三个层次<span style="color:#960050;background-color:#1e0010">：</span>namespace级别<span style="color:#960050;background-color:#1e0010">、</span>cluster级别<span style="color:#960050;background-color:#1e0010">、</span>混合级别</span></span></code></pre></div>
 <p>授权级别</p>
-<p><a href="#R-image-dcc02bbfaa4773f6eecaff746cd7b253" class="lightbox-link"><img alt="image-20220722160151434" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722160151434.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-dcc02bbfaa4773f6eecaff746cd7b253"><img alt="image-20220722160151434" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722160151434.png"></a></p>
+<p><a href="#R-image-058e3bc759955f9eb59b650669b8958d" class="lightbox-link"><img alt="image-20220722160151434" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722160151434.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-058e3bc759955f9eb59b650669b8958d"><img alt="image-20220722160151434" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722160151434.png"></a></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>namespace级别
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>	rules 
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>		- 规则<span style="color:#960050;background-color:#1e0010">，</span>是一组属于不同 API Group 资源上的权限操作的集合
@@ -765,21 +765,21 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>注意<span style="color:#960050;background-color:#1e0010">：</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>	关于api组的信息获取<span style="color:#960050;background-color:#1e0010">，</span>可以参照https<span style="color:#960050;background-color:#1e0010">:</span>//kubernetes.io/docs/reference/<span style="color:#75715e">#api-reference</span></span></span></code></pre></div>
 <p>简单实践</p>
-<div class="tab-panel" data-tab-group="R-tabs-1c2510d76597dad787ceff1af55184ee">
+<div class="tab-panel" data-tab-group="R-tabs-069a10714bb7d2f0b502f0a3ca24fdbf">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-2f38f7579a240f7461e1599cb7e8612c" aria-expanded="true"
+      aria-controls="R-tab-id-a74b12e58413e98f9e7459ff29fe9785" aria-expanded="true"
       data-tab-item="R-tab-52a1b6233882d48ddf86f3e933048763"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-1c2510d76597dad787ceff1af55184ee','R-tab-52a1b6233882d48ddf86f3e933048763')"
+      onclick="switchTab('R-tabs-069a10714bb7d2f0b502f0a3ca24fdbf','R-tab-52a1b6233882d48ddf86f3e933048763')"
     >
       <span class="tab-nav-text">创建role资源文件</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-2f38f7579a240f7461e1599cb7e8612c"
+      id="R-tab-id-a74b12e58413e98f9e7459ff29fe9785"
       data-tab-item="R-tab-52a1b6233882d48ddf86f3e933048763"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -829,8 +829,8 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>查看效果
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span>[root@kubernetes-master1 /data/kubernetes/secure]<span style="color:#75715e"># kubectl describe role myrole </span></span></span></code></pre></div>
-<p><a href="#R-image-ca24208cd9940a9a1fb042a5b93d24d9" class="lightbox-link"><img alt="image-20220722160724920" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722160724920.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-ca24208cd9940a9a1fb042a5b93d24d9"><img alt="image-20220722160724920" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722160724920.png"></a></p>
+<p><a href="#R-image-e580002c0286b321a6c2515fa4bc2783" class="lightbox-link"><img alt="image-20220722160724920" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722160724920.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-e580002c0286b321a6c2515fa4bc2783"><img alt="image-20220722160724920" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722160724920.png"></a></p>
 <p>Role用户授权实践</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>限定用户只能访问命名空间资源
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>[root@kubernetes-master1 /data/kubernetes/secure]<span style="color:#75715e"># kubectl create rolebinding super-rolebind --role=myrole --user=superopsmsb</span>
@@ -870,21 +870,21 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span>5. 如果没找到 → Forbidden
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7</span><span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8</span><span>关键是第 3 步：匹配的是证书 CN，不是 kubeconfig 用户名！</span></span></code></pre></div>
-<div class="tab-panel" data-tab-group="R-tabs-753c62c9424624c59b0ad90b0fa07243">
+<div class="tab-panel" data-tab-group="R-tabs-a295b63b4d1c20a3665655149ca05019">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-d4a8b3d15741aec7631415bc770fa9cd" aria-expanded="true"
+      aria-controls="R-tab-id-2f9e0403378f49b86e5aa6874c7983ad" aria-expanded="true"
       data-tab-item="R-tab-f2e40dc432636f20ea03dab1ad025082"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-753c62c9424624c59b0ad90b0fa07243','R-tab-f2e40dc432636f20ea03dab1ad025082')"
+      onclick="switchTab('R-tabs-a295b63b4d1c20a3665655149ca05019','R-tab-f2e40dc432636f20ea03dab1ad025082')"
     >
       <span class="tab-nav-text">kubeconfig 结构说明</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-d4a8b3d15741aec7631415bc770fa9cd"
+      id="R-tab-id-2f9e0403378f49b86e5aa6874c7983ad"
       data-tab-item="R-tab-f2e40dc432636f20ea03dab1ad025082"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -986,16 +986,16 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>[root@kubernetes-master1 /data/kubernetes/secure]<span style="color:#75715e"># kubectl delete clusterrolebinding super-clusterrolebind</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>rolebinding.rbac.authorization.k8s.io <span style="color:#e6db74">&#34;super-clusterrolebind&#34;</span> deleted</span></span></code></pre></div>
 <p><strong>小结</strong></p>
-<p><a href="#R-image-571b9d96e01cc341dea4870e5d05e453" class="lightbox-link"><img alt="image-20261204113645297" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261204113645297.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-571b9d96e01cc341dea4870e5d05e453"><img alt="image-20261204113645297" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261204113645297.png"></a></p>
+<p><a href="#R-image-1eb3911e3027ea5ad0565e800411533c" class="lightbox-link"><img alt="image-20261204113645297" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261204113645297.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-1eb3911e3027ea5ad0565e800411533c"><img alt="image-20261204113645297" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261204113645297.png"></a></p>
 <h3 id="131-授权案例">1.3.1 授权案例<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <p>学习目标</p>
 <p>这一节，我们从 案例解读、文件实践、小结 三个方面来学习。</p>
 <p><strong>案例解读</strong></p>
 <p>简介</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>	接下来我们在kubernetes的默认dashboard上面<span style="color:#960050;background-color:#1e0010">，</span>来综合演示一下用户的安全管理操作<span style="color:#960050;background-color:#1e0010">。</span></span></span></code></pre></div>
-<p><a href="#R-image-fe33a70b7543e9f53219bce32acdd0b0" class="lightbox-link"><img alt="image-20220716105844575" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220716105844575.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-fe33a70b7543e9f53219bce32acdd0b0"><img alt="image-20220716105844575" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220716105844575.png"></a></p>
+<p><a href="#R-image-f745079a79cee22568f572f5209ce4db" class="lightbox-link"><img alt="image-20220716105844575" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220716105844575.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-f745079a79cee22568f572f5209ce4db"><img alt="image-20220716105844575" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220716105844575.png"></a></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>对于dashboard来说<span style="color:#960050;background-color:#1e0010">，</span>他的认证方法主要有两种<span style="color:#960050;background-color:#1e0010">：</span>令牌认证和文件认证<span style="color:#960050;background-color:#1e0010">。</span>由于涉及面比较多<span style="color:#960050;background-color:#1e0010">，</span>我们通过两节的内容来进行讲解<span style="color:#960050;background-color:#1e0010">，</span>在这里我们用令牌的方式来学习完整的服务认证流程<span style="color:#960050;background-color:#1e0010">。</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>令牌认证	
@@ -1046,8 +1046,8 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>token<span style="color:#960050;background-color:#1e0010">:</span>      eyJhbG...qU3__b9ITbLHEytrA
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7</span><span>复制token到浏览器查看效果</span></span></code></pre></div>
-<p><a href="#R-image-10f60b45fd308a0a8a7c9bf068dd9767" class="lightbox-link"><img alt="image-20220722165215675" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722165215675.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-10f60b45fd308a0a8a7c9bf068dd9767"><img alt="image-20220722165215675" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722165215675.png"></a></p>
+<p><a href="#R-image-08345c04358e01e54bb6815684c4c352" class="lightbox-link"><img alt="image-20220722165215675" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722165215675.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-08345c04358e01e54bb6815684c4c352"><img alt="image-20220722165215675" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722165215675.png"></a></p>
 <p>用户级别</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>资源定义文件方式 
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>[root@kubernetes-master1 /data/kubernetes/secure]<span style="color:#75715e"># 05_kubernetes_secure_dashboard_namespace.yaml</span>
@@ -1081,24 +1081,24 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>token<span style="color:#960050;background-color:#1e0010">:</span>       eyJhbG...qU3__8Kqc0Q
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7</span><span>复制token到浏览器查看效果</span></span></code></pre></div>
-<p><a href="#R-image-83a4d91b0076ded6b002a210a4083a1f" class="lightbox-link"><img alt="image-20220722170114980" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722170114980.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-83a4d91b0076ded6b002a210a4083a1f"><img alt="image-20220722170114980" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722170114980.png"></a></p>
+<p><a href="#R-image-5d62abe1110933d98871d43eec7c5bf6" class="lightbox-link"><img alt="image-20220722170114980" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722170114980.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-5d62abe1110933d98871d43eec7c5bf6"><img alt="image-20220722170114980" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722170114980.png"></a></p>
 <h3 id="deploy-headlamp">Deploy Headlamp<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<div class="tab-panel" data-tab-group="R-tabs-a09b4faa393b26fe7584e245ada66210">
+<div class="tab-panel" data-tab-group="R-tabs-adead5a2f37b7303bca848f4589ab2d7">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-d512d585511d7ef75c9ad8ba38d1b69a" aria-expanded="true"
+      aria-controls="R-tab-id-106744127a34caa0b1ab93af75de426f" aria-expanded="true"
       data-tab-item="R-tab-dfd6865645bd7a02faded30eeb5e4b84"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-a09b4faa393b26fe7584e245ada66210','R-tab-dfd6865645bd7a02faded30eeb5e4b84')"
+      onclick="switchTab('R-tabs-adead5a2f37b7303bca848f4589ab2d7','R-tab-dfd6865645bd7a02faded30eeb5e4b84')"
     >
       <span class="tab-nav-text">安装Headlamp并登录验证</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-d512d585511d7ef75c9ad8ba38d1b69a"
+      id="R-tab-id-106744127a34caa0b1ab93af75de426f"
       data-tab-item="R-tab-dfd6865645bd7a02faded30eeb5e4b84"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -1233,8 +1233,8 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>  user<span style="color:#960050;background-color:#1e0010">:</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>    token<span style="color:#960050;background-color:#1e0010">:</span> REDACTED</span></span></code></pre></div>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>下载dashboard-ns.conf到windows主机<span style="color:#960050;background-color:#1e0010">，</span>然后在浏览器上<span style="color:#960050;background-color:#1e0010">，</span>以kubeconfig文件方式登录dashboard</span></span></code></pre></div>
-<p><a href="#R-image-a7855a5f0e6ee187d8b4f23a19a13a63" class="lightbox-link"><img alt="image-20220722170114980" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722170114980.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-a7855a5f0e6ee187d8b4f23a19a13a63"><img alt="image-20220722170114980" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722170114980.png"></a></p>
+<p><a href="#R-image-db90a898a76c6ca91a84f637edfab2c3" class="lightbox-link"><img alt="image-20220722170114980" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722170114980.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-db90a898a76c6ca91a84f637edfab2c3"><img alt="image-20220722170114980" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722170114980.png"></a></p>
 <p>cluster文件实践</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>设置集群信息
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>kubectl config set-cluster kubernetes --certificate-authority=/etc/kubernetes/pki/ca.crt  --server=<span style="color:#e6db74">&#34;https://10.0.0.200:6443&#34;</span> --embed-certs=true --kubeconfig=/root/dashboard-cluster.conf</span></span></code></pre></div>
@@ -1268,8 +1268,8 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>  user<span style="color:#960050;background-color:#1e0010">:</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>    token<span style="color:#960050;background-color:#1e0010">:</span> REDACTED</span></span></code></pre></div>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>下载dashboard-cluster.conf到windows主机<span style="color:#960050;background-color:#1e0010">，</span>然后在浏览器上<span style="color:#960050;background-color:#1e0010">，</span>以kubeconfig文件方式登录dashboard</span></span></code></pre></div>
-<p><a href="#R-image-9056fd817cfbe7f59744499818921c43" class="lightbox-link"><img alt="image-20220722172012447" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722172012447.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-9056fd817cfbe7f59744499818921c43"><img alt="image-20220722172012447" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722172012447.png"></a></p>
+<p><a href="#R-image-683ea34e944857dddf20066d563619ba" class="lightbox-link"><img alt="image-20220722172012447" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722172012447.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-683ea34e944857dddf20066d563619ba"><img alt="image-20220722172012447" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722172012447.png"></a></p>
 <p><strong>小结</strong></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"></code></pre></div>
 <h2 id="13-网络策略">1.3 网络策略<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
@@ -1282,8 +1282,8 @@
 <p>calico</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>	Calico是一个开源的虚拟化网络方案,用于为云原生应用实现互联及策略控制.相较于 Flannel 来说,Calico 的优势是对网络策略(network policy),它允许用户动态定义 ACL 规则控制进出容器的数据报文,实现为 Pod 间的通信按需施加安全策略.不仅如此,Calico 还可以整合进大多数具备编排能力的环境,可以为 虚机和容器提供多主机间通信的功能<span style="color:#960050;background-color:#1e0010">。</span></span></span></code></pre></div>
 <p>软件结构</p>
-<p><a href="#R-image-ca64a7d3b076f55fcd378fb92c9af87a" class="lightbox-link"><img alt="image-20220722175645610" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722175645610.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-ca64a7d3b076f55fcd378fb92c9af87a"><img alt="image-20220722175645610" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722175645610.png"></a></p>
+<p><a href="#R-image-f7b0afc79445b210ca4ef15c17bd2514" class="lightbox-link"><img alt="image-20220722175645610" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722175645610.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-f7b0afc79445b210ca4ef15c17bd2514"><img alt="image-20220722175645610" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722175645610.png"></a></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>Felix
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>	每个节点都有<span style="color:#960050;background-color:#1e0010">，</span>负责配置路由<span style="color:#960050;background-color:#1e0010">、</span>ACL<span style="color:#960050;background-color:#1e0010">、</span>向etcd宣告状态等
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>BIRD
@@ -1300,8 +1300,8 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>	
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>参考资料<span style="color:#960050;background-color:#1e0010">：</span>https<span style="color:#960050;background-color:#1e0010">:</span>//docs.projectcalico.org/reference/architecture/overview</span></span></code></pre></div>
 <p>工作模式</p>
-<p><a href="#R-image-63b35bf9084c3e821450035a589dc271" class="lightbox-link"><img alt="image-20220722180040443" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722180040443.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-63b35bf9084c3e821450035a589dc271"><img alt="image-20220722180040443" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722180040443.png"></a></p>
+<p><a href="#R-image-5e9fddfc018b901b126ad6289cfef82f" class="lightbox-link"><img alt="image-20220722180040443" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722180040443.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-5e9fddfc018b901b126ad6289cfef82f"><img alt="image-20220722180040443" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722180040443.png"></a></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>对于节点量少的情况下<span style="color:#960050;background-color:#1e0010">，</span>我们推荐使用左侧默认的模式<span style="color:#960050;background-color:#1e0010">，</span>当节点量多的时候<span style="color:#960050;background-color:#1e0010">，</span>我们推荐使用右侧的反射器模式</span></span></code></pre></div>
 <p>准备工作</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>	我们之前曾经说过<span style="color:#960050;background-color:#1e0010">，</span>kubernetes支持很多种网络插件<span style="color:#960050;background-color:#1e0010">，</span>但是默认情况下只能使用1种<span style="color:#960050;background-color:#1e0010">，</span>所以为了后续的操作<span style="color:#960050;background-color:#1e0010">，</span>需要清理之前的flannel插件环境
@@ -1437,8 +1437,8 @@
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>	为了使用Network Policy<span style="color:#960050;background-color:#1e0010">，</span>Kubernetes引入了一个新的资源对象Network Policy<span style="color:#960050;background-color:#1e0010">，</span>供用户设置Pod间网络访问的策略<span style="color:#960050;background-color:#1e0010">。</span>策略控制器用于监控指定区域创建对象(pod)时所生成的新API端点<span style="color:#960050;background-color:#1e0010">，</span>并按需为其附加网络策略<span style="color:#960050;background-color:#1e0010">。</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>	对于Pod对象来说<span style="color:#960050;background-color:#1e0010">，</span>网络流量分为 流入(Ingress)和流出(Egress)两个方向<span style="color:#960050;background-color:#1e0010">，</span>每个方向包含允许和禁止两种控制策略<span style="color:#960050;background-color:#1e0010">，</span>默认情况下<span style="color:#960050;background-color:#1e0010">，</span>所有的策略都是允许的<span style="color:#960050;background-color:#1e0010">，</span>应用策略后<span style="color:#960050;background-color:#1e0010">，</span>所有未经明确允许的流量都将拒绝<span style="color:#960050;background-color:#1e0010">。</span></span></span></code></pre></div>
-<p><a href="#R-image-f1fefc304ca99793ef2d20b5997b41c2" class="lightbox-link"><img alt="image-20220722193530812" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722193530812.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-f1fefc304ca99793ef2d20b5997b41c2"><img alt="image-20220722193530812" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722193530812.png"></a></p>
+<p><a href="#R-image-7e56dd9620887df79cc8d5d4e951ae8d" class="lightbox-link"><img alt="image-20220722193530812" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722193530812.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-7e56dd9620887df79cc8d5d4e951ae8d"><img alt="image-20220722193530812" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20220722193530812.png"></a></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>注意<span style="color:#960050;background-color:#1e0010">：</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>	网络策略的控制<span style="color:#960050;background-color:#1e0010">，</span>可以是多个级别<span style="color:#960050;background-color:#1e0010">：</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>		集群级别<span style="color:#960050;background-color:#1e0010">、</span>namespace级别<span style="color:#960050;background-color:#1e0010">、</span>Pod级别<span style="color:#960050;background-color:#1e0010">、</span>ip级别<span style="color:#960050;background-color:#1e0010">、</span>端口级别</span></span></code></pre></div>
@@ -1611,8 +1611,8 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>	
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>清理网络策略
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>[root@kubernetes-master1 /data/kubernetes/secure]<span style="color:#75715e"># kubectl  delete -f 07_kubernetes_secure_networkpolicy_allow.yaml</span></span></span></code></pre></div>
-<p><a href="#R-image-80d30616d37a2d60ae926aded0552a27" class="lightbox-link"><img alt="image-20261206202950774" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206202950774.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-80d30616d37a2d60ae926aded0552a27"><img alt="image-20261206202950774" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206202950774.png"></a></p>
+<p><a href="#R-image-fe264798ddc4b63a7f42439c3d0cc981" class="lightbox-link"><img alt="image-20261206202950774" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206202950774.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-fe264798ddc4b63a7f42439c3d0cc981"><img alt="image-20261206202950774" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206202950774.png"></a></p>
 <p>当前namespace的流量限制</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>查看资源清单文件
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>[root@kubernetes-master1 /data/kubernetes/secure]<span style="color:#75715e"># cat 08_kubernetes_secure_networkpolicy_ns.yaml</span>
@@ -1650,8 +1650,8 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>结果显示<span style="color:#960050;background-color:#1e0010">：</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span>	同命名空间可以正常访问
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7</span><span><span style="color:#75715e"># kubectl label pod django-web-0.3-95c9c86b7-m22hs -n superops network=true</span></span></span></code></pre></div>
-<p><a href="#R-image-741f4d87e7980d801c7244e23ac6a347" class="lightbox-link"><img alt="image-20261206211835895" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206211835895.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-741f4d87e7980d801c7244e23ac6a347"><img alt="image-20261206211835895" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206211835895.png"></a></p>
+<p><a href="#R-image-83c4de3ffba6d88ff9edd09aa6a0efda" class="lightbox-link"><img alt="image-20261206211835895" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206211835895.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-83c4de3ffba6d88ff9edd09aa6a0efda"><img alt="image-20261206211835895" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206211835895.png"></a></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>apiVersion: networking.k8s.io/v1
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>kind: NetworkPolicy
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>metadata:
@@ -1690,8 +1690,8 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span>kubectl label ns superops network=true
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37</span><span>kubectl label ns default network-
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38</span><span>kubectl get ns --show-labels</span></span></code></pre></div>
-<p><a href="#R-image-ce5e5fe6be82e0a086deaffa1cf9c0fb" class="lightbox-link"><img alt="image-20261206233123501" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206233123501.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-ce5e5fe6be82e0a086deaffa1cf9c0fb"><img alt="image-20261206233123501" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206233123501.png"></a></p>
+<p><a href="#R-image-c09a6cf29197a3248f282763ab75a7e4" class="lightbox-link"><img alt="image-20261206233123501" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206233123501.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-c09a6cf29197a3248f282763ab75a7e4"><img alt="image-20261206233123501" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261206233123501.png"></a></p>
 <p><strong>小结</strong></p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"></code></pre></div>
 <h3 id="133-流量管控">1.3.3 流量管控<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
@@ -1750,8 +1750,8 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7</span><span>/
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8</span><span>结果显示<span style="color:#960050;background-color:#1e0010">：</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">9</span><span>	同namespace可以进行ip级别的访问测试</span></span></code></pre></div>
-<p><a href="#R-image-6f905e9161108a0130d4a2bde13cab34" class="lightbox-link"><img alt="image-20261207093310490" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261207093310490.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-6f905e9161108a0130d4a2bde13cab34"><img alt="image-20261207093310490" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261207093310490.png"></a></p>
+<p><a href="#R-image-eb539c983aa020f0c32cfa2fe16c444f" class="lightbox-link"><img alt="image-20261207093310490" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261207093310490.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-eb539c983aa020f0c32cfa2fe16c444f"><img alt="image-20261207093310490" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/07-k8s%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/image/image-20261207093310490.png"></a></p>
 <p><strong>port限制实践</strong></p>
 <p>实践</p>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>查看在ip限制的基础上<span style="color:#960050;background-color:#1e0010">，</span>扩充pod限制资源清单文件
@@ -1822,9 +1822,9 @@
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797569302"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797569302" defer></script>
-    <script src="/js/theme.min.js?1797569302" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797822089"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797822089" defer></script>
+    <script src="/js/theme.min.js?1797822089" defer></script>
 
 <style>
     .highlight {
