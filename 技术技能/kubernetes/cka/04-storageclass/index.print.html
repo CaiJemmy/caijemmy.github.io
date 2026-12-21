@@ -23,27 +23,27 @@
     <title>04 StorageClass :: 暮鼓晨钟</title>
     <link href="https://caijemmy.github.io/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/04-storageclass/index.html" rel="canonical" type="text/html" title="04 StorageClass :: 暮鼓晨钟">
     <link href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/04-storageclass/index.xml" rel="alternate" type="application/rss+xml" title="04 StorageClass :: 暮鼓晨钟">
-    <link href="/images/favicon.png?1797822089" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1797822089" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1797822089" defer></script>
-    <script src="/js/search-lunr.min.js?1797822089" defer></script>
-    <script src="/js/search.min.js?1797822089" defer></script>
+    <link href="/images/favicon.png?1797873698" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797873698" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797873698" defer></script>
+    <script src="/js/search-lunr.min.js?1797873698" defer></script>
+    <script src="/js/search.min.js?1797873698" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1797822089";
+      window.relearn.index_js_url="/searchindex.en.js?1797873698";
     </script>
-    <script src="/js/lunr/lunr.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.zh.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.zh.min.js?1797873698" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['zh'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797822089" rel="stylesheet">
-    <link href="/css/theme.min.css?1797822089" rel="stylesheet">
-    <link href="/css/format-print.min.css?1797822089" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797873698" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797873698" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797873698" rel="stylesheet">
+    <link href="/css/theme.min.css?1797873698" rel="stylesheet">
+    <link href="/css/format-print.min.css?1797873698" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -92,7 +92,7 @@
       window.relearn.initVariant();
       window.relearn.markVariant();
     </script>
-    <link href="/css/custom.css?1797822089" rel="stylesheet">
+    <link href="/css/custom.css?1797873698" rel="stylesheet">
   </head>
   <body class="mobile-support print" data-origin="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/04-storageclass/index.html">
     <div id="R-body" class="default-animation">
@@ -164,8 +164,8 @@
 
 <h1 id="04-storageclass">04 StorageClass</h1>
 
-<p><a href="#R-image-ef6796797c3f2574d7ed81b62f35add6" class="lightbox-link"><img alt="image-20261217192428396" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/04-storageclass/image-20261217192428396.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-ef6796797c3f2574d7ed81b62f35add6"><img alt="image-20261217192428396" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/04-storageclass/image-20261217192428396.png"></a></p>
+<p><a href="#R-image-a701045920ed9406bbe97fbd9cbf71ed" class="lightbox-link"><img alt="image-20261217192428396" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/04-storageclass/image-20261217192428396.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-a701045920ed9406bbe97fbd9cbf71ed"><img alt="image-20261217192428396" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/04-storageclass/image-20261217192428396.png"></a></p>
 <blockquote>
 <p>首先，为名为 <code>rancher.io/local-path</code> 的现有制备器，创建一个名为ran-local-path的新StorageClass，将卷绑定模式设置为WaitForFirstConsumer。没有设置或设置为其他任何模式都将导致分数降低</p>
 <p>接下来，将ran-local-path StorageClass配置为默认的StorageClass</p>
@@ -223,9 +223,9 @@
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797822089"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797822089" defer></script>
-    <script src="/js/theme.min.js?1797822089" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797873698"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797873698" defer></script>
+    <script src="/js/theme.min.js?1797873698" defer></script>
 
 <style>
     .highlight {

@@ -23,27 +23,27 @@
     <title>03 ipvsadm 详解 :: 暮鼓晨钟</title>
     <link href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/linux/linux%E7%BD%91%E7%BB%9C/lvs/03-ipvsadm-%E8%AF%A6%E8%A7%A3/index.xml" rel="alternate" type="application/rss+xml" title="03 ipvsadm 详解 :: 暮鼓晨钟">
     <link href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/linux/linux%E7%BD%91%E7%BB%9C/lvs/03-ipvsadm-%E8%AF%A6%E8%A7%A3/index.print.html" rel="alternate" type="text/html" title="03 ipvsadm 详解 :: 暮鼓晨钟">
-    <link href="/images/favicon.png?1797822089" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1797822089" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1797822089" defer></script>
-    <script src="/js/search-lunr.min.js?1797822089" defer></script>
-    <script src="/js/search.min.js?1797822089" defer></script>
+    <link href="/images/favicon.png?1797873698" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797873698" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797873698" defer></script>
+    <script src="/js/search-lunr.min.js?1797873698" defer></script>
+    <script src="/js/search.min.js?1797873698" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1797822089";
+      window.relearn.index_js_url="/searchindex.en.js?1797873698";
     </script>
-    <script src="/js/lunr/lunr.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.zh.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.zh.min.js?1797873698" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['zh'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797822089" rel="stylesheet">
-    <link href="/css/theme.min.css?1797822089" rel="stylesheet">
-    <link href="/css/format-html.min.css?1797822089" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797873698" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797873698" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797873698" rel="stylesheet">
+    <link href="/css/theme.min.css?1797873698" rel="stylesheet">
+    <link href="/css/format-html.min.css?1797873698" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -92,7 +92,7 @@
       window.relearn.initVariant();
       window.relearn.markVariant();
     </script>
-    <link href="/css/custom.css?1797822089" rel="stylesheet">
+    <link href="/css/custom.css?1797873698" rel="stylesheet">
   </head>
   <body class="mobile-support html" data-origin="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/linux/linux%E7%BD%91%E7%BB%9C/lvs/03-ipvsadm-%E8%AF%A6%E8%A7%A3/index.html">
     <div id="R-body" class="default-animation">
@@ -175,21 +175,21 @@
 
 <h1 id="03-ipvsadm-详解">03 ipvsadm 详解</h1>
 
-<div class="tab-panel" data-tab-group="R-tabs-1555d9f095f550f63a40639c35bd3d76">
+<div class="tab-panel" data-tab-group="R-tabs-0e6e8ab97548e00bf48ba04dc6415f38">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-66a575a1d85931b469992933b01e57e7" aria-expanded="true"
+      aria-controls="R-tab-id-cc6e309d0799e363e66ebce860c41ba9" aria-expanded="true"
       data-tab-item="R-tab-bedd25ddb5543c1cbf6ea29ce870a6a7"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-1555d9f095f550f63a40639c35bd3d76','R-tab-bedd25ddb5543c1cbf6ea29ce870a6a7')"
+      onclick="switchTab('R-tabs-0e6e8ab97548e00bf48ba04dc6415f38','R-tab-bedd25ddb5543c1cbf6ea29ce870a6a7')"
     >
       <span class="tab-nav-text">ipvsadm &ndash;help</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-66a575a1d85931b469992933b01e57e7"
+      id="R-tab-id-cc6e309d0799e363e66ebce860c41ba9"
       data-tab-item="R-tab-bedd25ddb5543c1cbf6ea29ce870a6a7"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -279,21 +279,21 @@
     </div>
   </div>
 </div><h2 id="虚拟服务管理命令">虚拟服务管理命令<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
-<div class="tab-panel" data-tab-group="R-tabs-f8e90cd5f6654ce7da80bc77f812e477">
+<div class="tab-panel" data-tab-group="R-tabs-b5132ad2544d2dd2676e862e8ef7525a">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-316ac3aca061f2cd1d3547c25dd6e4b8" aria-expanded="true"
+      aria-controls="R-tab-id-99bdb74ed0b486c13a2277dfbdad9d49" aria-expanded="true"
       data-tab-item="R-tab-e75ea5793931898cf1c8d999818a2819"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-f8e90cd5f6654ce7da80bc77f812e477','R-tab-e75ea5793931898cf1c8d999818a2819')"
+      onclick="switchTab('R-tabs-b5132ad2544d2dd2676e862e8ef7525a','R-tab-e75ea5793931898cf1c8d999818a2819')"
     >
       <span class="tab-nav-text">添加、修改虛擬服務</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-316ac3aca061f2cd1d3547c25dd6e4b8"
+      id="R-tab-id-99bdb74ed0b486c13a2277dfbdad9d49"
       data-tab-item="R-tab-e75ea5793931898cf1c8d999818a2819"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -315,21 +315,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-1ef527b6e0009b07e79fd3d6b62d7aa3">
+</div><div class="tab-panel" data-tab-group="R-tabs-81240f2a5fb2e0016bab124a8a45a401">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-f5185b5000223143c7c1f3277236060b" aria-expanded="true"
+      aria-controls="R-tab-id-237c3ab39487c927de26d58f75ca307f" aria-expanded="true"
       data-tab-item="R-tab-24168bbc14d69ba1d0c801a0ccd02820"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-1ef527b6e0009b07e79fd3d6b62d7aa3','R-tab-24168bbc14d69ba1d0c801a0ccd02820')"
+      onclick="switchTab('R-tabs-81240f2a5fb2e0016bab124a8a45a401','R-tab-24168bbc14d69ba1d0c801a0ccd02820')"
     >
       <span class="tab-nav-text">删除虛擬服務</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-f5185b5000223143c7c1f3277236060b"
+      id="R-tab-id-237c3ab39487c927de26d58f75ca307f"
       data-tab-item="R-tab-24168bbc14d69ba1d0c801a0ccd02820"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -427,21 +427,21 @@
 	</tbody>
 </table>
 <h2 id="真实服务器管理命令">真实服务器管理命令<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
-<div class="tab-panel" data-tab-group="R-tabs-5568ed76defcf1ea5a17636399e6d5af">
+<div class="tab-panel" data-tab-group="R-tabs-d8577298614f897c6d1e1455badc6e38">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-4359279983cf577d3e7f6c0676948f78" aria-expanded="true"
+      aria-controls="R-tab-id-60fbb329de70bc7748bca68e85752f58" aria-expanded="true"
       data-tab-item="R-tab-74304e7fec3c3234b6a601824ef84db7"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-5568ed76defcf1ea5a17636399e6d5af','R-tab-74304e7fec3c3234b6a601824ef84db7')"
+      onclick="switchTab('R-tabs-d8577298614f897c6d1e1455badc6e38','R-tab-74304e7fec3c3234b6a601824ef84db7')"
     >
       <span class="tab-nav-text">添加、修改真实服务器</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-4359279983cf577d3e7f6c0676948f78"
+      id="R-tab-id-60fbb329de70bc7748bca68e85752f58"
       data-tab-item="R-tab-74304e7fec3c3234b6a601824ef84db7"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -469,21 +469,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-4b612c54550aa6a2531e9c4361e88816">
+</div><div class="tab-panel" data-tab-group="R-tabs-6ab2629fe500316771a8dc6146f3fc3b">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-00510b843dc42e1486e89b50b22e46ca" aria-expanded="true"
+      aria-controls="R-tab-id-50fe12b4e02ac794a6e2cc2532d4dc43" aria-expanded="true"
       data-tab-item="R-tab-f7b79121345ebb833277ba755a996240"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-4b612c54550aa6a2531e9c4361e88816','R-tab-f7b79121345ebb833277ba755a996240')"
+      onclick="switchTab('R-tabs-6ab2629fe500316771a8dc6146f3fc3b','R-tab-f7b79121345ebb833277ba755a996240')"
     >
       <span class="tab-nav-text">删除真实服务器</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-00510b843dc42e1486e89b50b22e46ca"
+      id="R-tab-id-50fe12b4e02ac794a6e2cc2532d4dc43"
       data-tab-item="R-tab-f7b79121345ebb833277ba755a996240"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -497,21 +497,21 @@
 </div><h2 id="查看信息">查看信息<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <h3 id="列出规则--l">列出规则 <code>-L</code><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <p>数字格式 <code>-n</code></p>
-<div class="tab-panel" data-tab-group="R-tabs-30db4cc168a3aa1b1bd44b307a169679">
+<div class="tab-panel" data-tab-group="R-tabs-54261ff7783265dd084a574c9844e06c">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-bc64cc90e949390206565d58e0861c37" aria-expanded="true"
+      aria-controls="R-tab-id-e5f5a7765f2a2ca5151745e164cba1bd" aria-expanded="true"
       data-tab-item="R-tab-4c5af9483dae95ec8d320949b15e1653"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-30db4cc168a3aa1b1bd44b307a169679','R-tab-4c5af9483dae95ec8d320949b15e1653')"
+      onclick="switchTab('R-tabs-54261ff7783265dd084a574c9844e06c','R-tab-4c5af9483dae95ec8d320949b15e1653')"
     >
       <span class="tab-nav-text">ipvsadm -Ln</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-bc64cc90e949390206565d58e0861c37"
+      id="R-tab-id-e5f5a7765f2a2ca5151745e164cba1bd"
       data-tab-item="R-tab-4c5af9483dae95ec8d320949b15e1653"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -536,21 +536,21 @@
 <li>InActConn：非活动连接数</li>
 </ul>
 <h3 id="查看连接表--c">查看连接表 <code>-c</code><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<div class="tab-panel" data-tab-group="R-tabs-58a9071cafe2214c01aca95a1cfcd465">
+<div class="tab-panel" data-tab-group="R-tabs-ba30ec717e715b30bb72e241b29763fe">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-657faa87a0fe91dbef4b41678e9dd895" aria-expanded="true"
+      aria-controls="R-tab-id-05e56115c584b782d4d431db56435b63" aria-expanded="true"
       data-tab-item="R-tab-0111c95e95e08c13380ba2a119a45b58"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-58a9071cafe2214c01aca95a1cfcd465','R-tab-0111c95e95e08c13380ba2a119a45b58')"
+      onclick="switchTab('R-tabs-ba30ec717e715b30bb72e241b29763fe','R-tab-0111c95e95e08c13380ba2a119a45b58')"
     >
       <span class="tab-nav-text">ipvsadm -Lnc</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-657faa87a0fe91dbef4b41678e9dd895"
+      id="R-tab-id-05e56115c584b782d4d431db56435b63"
       data-tab-item="R-tab-0111c95e95e08c13380ba2a119a45b58"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -574,21 +574,21 @@
 <li>destination：RS IP:端口</li>
 </ul>
 <h3 id="查看统计信息---stats">查看统计信息 <code>--stats</code><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<div class="tab-panel" data-tab-group="R-tabs-f7d09e4a7fa14265e0b86fc6077b85cd">
+<div class="tab-panel" data-tab-group="R-tabs-9f298f5e929290f8b2390424f92cf21a">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-82a83aeb803c922b193f0142674e3053" aria-expanded="true"
+      aria-controls="R-tab-id-27bd8879538bd0163e022f8865e69ef2" aria-expanded="true"
       data-tab-item="R-tab-aef798ae0a03771f7f608d8d31ce5aa4"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-f7d09e4a7fa14265e0b86fc6077b85cd','R-tab-aef798ae0a03771f7f608d8d31ce5aa4')"
+      onclick="switchTab('R-tabs-9f298f5e929290f8b2390424f92cf21a','R-tab-aef798ae0a03771f7f608d8d31ce5aa4')"
     >
       <span class="tab-nav-text">ipvsadm -Ln &ndash;stats</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-82a83aeb803c922b193f0142674e3053"
+      id="R-tab-id-27bd8879538bd0163e022f8865e69ef2"
       data-tab-item="R-tab-aef798ae0a03771f7f608d8d31ce5aa4"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -617,21 +617,21 @@
 <li>故障排查</li>
 </ul>
 <h3 id="查看速率---rate">查看速率 <code>--rate</code><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<div class="tab-panel" data-tab-group="R-tabs-6625a6c25d0f5e0dd42eee9229dc994e">
+<div class="tab-panel" data-tab-group="R-tabs-b649bfb1cc001e20637667fb2ffe11fd">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-80500425261fd87027ed55d25eaba4c9" aria-expanded="true"
+      aria-controls="R-tab-id-a50b3aa0c1bb96534b193e1092a4fd0b" aria-expanded="true"
       data-tab-item="R-tab-5aba0ff8f46f78c81d00a612e644e850"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-6625a6c25d0f5e0dd42eee9229dc994e','R-tab-5aba0ff8f46f78c81d00a612e644e850')"
+      onclick="switchTab('R-tabs-b649bfb1cc001e20637667fb2ffe11fd','R-tab-5aba0ff8f46f78c81d00a612e644e850')"
     >
       <span class="tab-nav-text">ipvsadm -Ln &ndash;rate</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-80500425261fd87027ed55d25eaba4c9"
+      id="R-tab-id-a50b3aa0c1bb96534b193e1092a4fd0b"
       data-tab-item="R-tab-5aba0ff8f46f78c81d00a612e644e850"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -660,21 +660,21 @@
 <li>容量规划</li>
 </ul>
 <h3 id="查看超时设置---timeout">查看超时设置 <code>--timeout</code><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<div class="tab-panel" data-tab-group="R-tabs-f318dce4690d75a37b3005a7d9823019">
+<div class="tab-panel" data-tab-group="R-tabs-ad56879cff48e25c269b5890045617a2">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-b148dc6eb5f321c564403443428319e2" aria-expanded="true"
+      aria-controls="R-tab-id-f21d274f0d505a852c3d4eba13895a43" aria-expanded="true"
       data-tab-item="R-tab-e0a5913374956736ea153b74a8e65913"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-f318dce4690d75a37b3005a7d9823019','R-tab-e0a5913374956736ea153b74a8e65913')"
+      onclick="switchTab('R-tabs-ad56879cff48e25c269b5890045617a2','R-tab-e0a5913374956736ea153b74a8e65913')"
     >
       <span class="tab-nav-text">ipvsadm -Ln &ndash;timeout</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-b148dc6eb5f321c564403443428319e2"
+      id="R-tab-id-f21d274f0d505a852c3d4eba13895a43"
       data-tab-item="R-tab-e0a5913374956736ea153b74a8e65913"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -700,21 +700,21 @@
 </ul>
 <p><strong>注意：</strong> 会中断所有现有连接，生产环境慎用。</p>
 <h3 id="清零计数器--z">清零计数器 <code>-Z</code><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<div class="tab-panel" data-tab-group="R-tabs-5ca13a656ae713496956d6279caca524">
+<div class="tab-panel" data-tab-group="R-tabs-c682f70417cc5b812867006f6316d5a9">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-00aebd78d49acb3fa0d11b22afa87205" aria-expanded="true"
+      aria-controls="R-tab-id-848588975444370d6f445e97c1256bf9" aria-expanded="true"
       data-tab-item="R-tab-c55980553cb8fa3b736269fe8a7be904"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-5ca13a656ae713496956d6279caca524','R-tab-c55980553cb8fa3b736269fe8a7be904')"
+      onclick="switchTab('R-tabs-c682f70417cc5b812867006f6316d5a9','R-tab-c55980553cb8fa3b736269fe8a7be904')"
     >
       <span class="tab-nav-text">ipvsadm -Z</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-00aebd78d49acb3fa0d11b22afa87205"
+      id="R-tab-id-848588975444370d6f445e97c1256bf9"
       data-tab-item="R-tab-c55980553cb8fa3b736269fe8a7be904"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -739,21 +739,21 @@
     </div>
   </div>
 </div><h3 id="保存规则---save---s">保存规则 <code>--save</code> / <code>-S</code><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<div class="tab-panel" data-tab-group="R-tabs-c23b800ed06dc79e56a4c53cc2f60b64">
+<div class="tab-panel" data-tab-group="R-tabs-da99bbd958c41d537b9756c70d35c9bd">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-8900d68dcf8edaa794de616a979ccffa" aria-expanded="true"
+      aria-controls="R-tab-id-e4abdbcfea7a39c3728d4e08d4842e05" aria-expanded="true"
       data-tab-item="R-tab-e3f02d4757fd8c4a6dc7a3809c4d1670"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-c23b800ed06dc79e56a4c53cc2f60b64','R-tab-e3f02d4757fd8c4a6dc7a3809c4d1670')"
+      onclick="switchTab('R-tabs-da99bbd958c41d537b9756c70d35c9bd','R-tab-e3f02d4757fd8c4a6dc7a3809c4d1670')"
     >
       <span class="tab-nav-text">ipvsadm -S</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-8900d68dcf8edaa794de616a979ccffa"
+      id="R-tab-id-e4abdbcfea7a39c3728d4e08d4842e05"
       data-tab-item="R-tab-e3f02d4757fd8c4a6dc7a3809c4d1670"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -769,21 +769,21 @@
     </div>
   </div>
 </div><h3 id="恢复规则---restore---r">恢复规则 <code>--restore</code> / <code>-R</code><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<div class="tab-panel" data-tab-group="R-tabs-7c14353989eb1e907a4d0e663776c79e">
+<div class="tab-panel" data-tab-group="R-tabs-156ceae16cf19a7aabe7fd658bb9d265">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-2a832d935f1d6c52ac7e4d37a5911abe" aria-expanded="true"
+      aria-controls="R-tab-id-8cc8ba1db70710e97d17430df3fc71ea" aria-expanded="true"
       data-tab-item="R-tab-69bf5623efb6b77b3442b21c0f6b00f9"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-7c14353989eb1e907a4d0e663776c79e','R-tab-69bf5623efb6b77b3442b21c0f6b00f9')"
+      onclick="switchTab('R-tabs-156ceae16cf19a7aabe7fd658bb9d265','R-tab-69bf5623efb6b77b3442b21c0f6b00f9')"
     >
       <span class="tab-nav-text">ipvsadm -R</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-2a832d935f1d6c52ac7e4d37a5911abe"
+      id="R-tab-id-8cc8ba1db70710e97d17430df3fc71ea"
       data-tab-item="R-tab-69bf5623efb6b77b3442b21c0f6b00f9"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -931,7 +931,8 @@
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/index.html"><input type="checkbox" id="R-section-010f3e768883594656fae8916aa83415" aria-controls="R-subsections-010f3e768883594656fae8916aa83415"><label for="R-section-010f3e768883594656fae8916aa83415"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">子菜单08、K8S调度管理</span></label><a class="padding default-animation" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/index.html">08、K8S调度管理<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-010f3e768883594656fae8916aa83415" class="collapsible-menu">
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/gatewayapi/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/gatewayapi/index.html">08、K8S调度管理之gatewayAPI<i class="fa-fw fas fa-check read-icon"></i></a></li>
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/%E9%83%A8%E7%BD%B2ingress-nginx/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/%E9%83%A8%E7%BD%B2ingress-nginx/index.html">08、K8S调度管理之部署ingress-nginx<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/index.html">09、K8S集群管理<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/index.html"><input type="checkbox" id="R-section-b710e60ceb4fa69ec35de23353bc3593" aria-controls="R-subsections-b710e60ceb4fa69ec35de23353bc3593"><label for="R-section-b710e60ceb4fa69ec35de23353bc3593"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">子菜单09、K8S集群管理</span></label><a class="padding default-animation" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/index.html">09、K8S集群管理<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-b710e60ceb4fa69ec35de23353bc3593" class="collapsible-menu">
+            <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/etcd/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/etcd/index.html">09、K8S集群管理之ETCD<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/index.html"><input type="checkbox" id="R-section-dc65a9357db8aa78d6e5f4212738bd40" aria-controls="R-subsections-dc65a9357db8aa78d6e5f4212738bd40"><label for="R-section-dc65a9357db8aa78d6e5f4212738bd40"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">子菜单kubernetes 常用命令及脚本</span></label><a class="padding default-animation" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/index.html">kubernetes 常用命令及脚本<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-dc65a9357db8aa78d6e5f4212738bd40" class="collapsible-menu">
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/nsenter/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/nsenter/index.html">nsenter 命令<i class="fa-fw fas fa-check read-icon"></i></a></li>
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/%E5%AE%B9%E5%99%A8%E5%86%85%E5%B7%A5%E5%85%B7%E5%AE%89%E8%A3%85/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/%E5%AE%B9%E5%99%A8%E5%86%85%E5%B7%A5%E5%85%B7%E5%AE%89%E8%A3%85/index.html">容器内工具安装<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li></ul></li>
@@ -1061,9 +1062,9 @@
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797822089"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797822089" defer></script>
-    <script src="/js/theme.min.js?1797822089" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797873698"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797873698" defer></script>
+    <script src="/js/theme.min.js?1797873698" defer></script>
 
 <style>
     .highlight {

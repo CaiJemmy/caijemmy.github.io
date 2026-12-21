@@ -25,27 +25,27 @@
     <title>kubernetes CKA备考 :: 暮鼓晨钟</title>
     <link href="https://caijemmy.github.io/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/index.html" rel="canonical" type="text/html" title="kubernetes CKA备考 :: 暮鼓晨钟">
     <link href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/index.xml" rel="alternate" type="application/rss+xml" title="kubernetes CKA备考 :: 暮鼓晨钟">
-    <link href="/images/favicon.png?1797822089" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1797822089" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1797822089" defer></script>
-    <script src="/js/search-lunr.min.js?1797822089" defer></script>
-    <script src="/js/search.min.js?1797822089" defer></script>
+    <link href="/images/favicon.png?1797873698" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797873698" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797873698" defer></script>
+    <script src="/js/search-lunr.min.js?1797873698" defer></script>
+    <script src="/js/search.min.js?1797873698" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1797822089";
+      window.relearn.index_js_url="/searchindex.en.js?1797873698";
     </script>
-    <script src="/js/lunr/lunr.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.zh.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.zh.min.js?1797873698" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['zh'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797822089" rel="stylesheet">
-    <link href="/css/theme.min.css?1797822089" rel="stylesheet">
-    <link href="/css/format-print.min.css?1797822089" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797873698" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797873698" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797873698" rel="stylesheet">
+    <link href="/css/theme.min.css?1797873698" rel="stylesheet">
+    <link href="/css/format-print.min.css?1797873698" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -94,7 +94,7 @@
       window.relearn.initVariant();
       window.relearn.markVariant();
     </script>
-    <link href="/css/custom.css?1797822089" rel="stylesheet">
+    <link href="/css/custom.css?1797873698" rel="stylesheet">
   </head>
   <body class="mobile-support print" data-origin="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/index.html">
     <div id="R-body" class="default-animation">
@@ -233,8 +233,8 @@
 
 <h1 id="01-hpa自动扩缩容">01 hpa自动扩缩容</h1>
 
-<p><a href="#R-image-3ac4da25b3f2c6c244eabbc67466374a" class="lightbox-link"><img alt="image-20261217103849386" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/01-hpa/image-20261217103849386.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-3ac4da25b3f2c6c244eabbc67466374a"><img alt="image-20261217103849386" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/01-hpa/image-20261217103849386.png"></a></p>
+<p><a href="#R-image-e12ec3bfc3f2750c2e794c6ef65438ce" class="lightbox-link"><img alt="image-20261217103849386" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/01-hpa/image-20261217103849386.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-e12ec3bfc3f2750c2e794c6ef65438ce"><img alt="image-20261217103849386" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/01-hpa/image-20261217103849386.png"></a></p>
 <blockquote>
 <p>在 autoscale namespace 中创建一个名为 apacheserver 的新 HPA，此 HPA 必须定位到 autoscale namespace 中名为 apache-server 的现有 Deployment。</p>
 <p>将 HPA 设置为每个 Pod 的 CPU 使用率旨在 50%。将其配置为至少有1个Pod，且不超过4个Pod。此外，将缩小稳定窗口设置为30秒。</p>
@@ -351,8 +351,8 @@
 
 <h1 id="02-ingress">02 Ingress</h1>
 
-<p><a href="#R-image-71046d6c70b81f6bd29c4649db5d9907" class="lightbox-link"><img alt="image-20261217114505090" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/02-ingress/image-20261217114505090.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-71046d6c70b81f6bd29c4649db5d9907"><img alt="image-20261217114505090" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/02-ingress/image-20261217114505090.png"></a></p>
+<p><a href="#R-image-6996c65c8f00a70f4acb6c91a6be8e15" class="lightbox-link"><img alt="image-20261217114505090" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/02-ingress/image-20261217114505090.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-6996c65c8f00a70f4acb6c91a6be8e15"><img alt="image-20261217114505090" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/02-ingress/image-20261217114505090.png"></a></p>
 <blockquote>
 <p>如下创建新的Ingress资源</p>
 <ul>
@@ -418,8 +418,8 @@
 
 <h1 id="03-sidecar边车容器">03 Sidecar边车容器</h1>
 
-<p><a href="#R-image-fe05249f2b2dffad1b144670a5772f9c" class="lightbox-link"><img alt="image-20261217131607051" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/03-sidecar%E8%BE%B9%E8%BD%A6%E5%AE%B9%E5%99%A8/image-20261217131607051.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-fe05249f2b2dffad1b144670a5772f9c"><img alt="image-20261217131607051" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/03-sidecar%E8%BE%B9%E8%BD%A6%E5%AE%B9%E5%99%A8/image-20261217131607051.png"></a></p>
+<p><a href="#R-image-8b0751ba280ebf1a7a80bb21c011a21a" class="lightbox-link"><img alt="image-20261217131607051" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/03-sidecar%E8%BE%B9%E8%BD%A6%E5%AE%B9%E5%99%A8/image-20261217131607051.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-8b0751ba280ebf1a7a80bb21c011a21a"><img alt="image-20261217131607051" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/03-sidecar%E8%BE%B9%E8%BD%A6%E5%AE%B9%E5%99%A8/image-20261217131607051.png"></a></p>
 <blockquote>
 <p>context：你需要将一个传统应用程序集成到k8s的日志架构中。实现这个要求的通常方法是添加一个流式传输并置容器。</p>
 <p>task：更新现有的synergy-leverager Deployment：</p>
@@ -533,8 +533,8 @@
 
 <h1 id="04-storageclass">04 StorageClass</h1>
 
-<p><a href="#R-image-ef6796797c3f2574d7ed81b62f35add6" class="lightbox-link"><img alt="image-20261217192428396" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/04-storageclass/image-20261217192428396.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-ef6796797c3f2574d7ed81b62f35add6"><img alt="image-20261217192428396" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/04-storageclass/image-20261217192428396.png"></a></p>
+<p><a href="#R-image-a701045920ed9406bbe97fbd9cbf71ed" class="lightbox-link"><img alt="image-20261217192428396" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/04-storageclass/image-20261217192428396.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-a701045920ed9406bbe97fbd9cbf71ed"><img alt="image-20261217192428396" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/04-storageclass/image-20261217192428396.png"></a></p>
 <blockquote>
 <p>首先，为名为 <code>rancher.io/local-path</code> 的现有制备器，创建一个名为ran-local-path的新StorageClass，将卷绑定模式设置为WaitForFirstConsumer。没有设置或设置为其他任何模式都将导致分数降低</p>
 <p>接下来，将ran-local-path StorageClass配置为默认的StorageClass</p>
@@ -590,8 +590,8 @@
 
 <h1 id="05-servicenodeport">05 Service（Nodeport）</h1>
 
-<p><a href="#R-image-a9a1ab66a4b86e78c89eedea9f2e57c2" class="lightbox-link"><img alt="image-20261217200439688" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/05-servicenodeport/image-20261217200439688.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-a9a1ab66a4b86e78c89eedea9f2e57c2"><img alt="image-20261217200439688" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/05-servicenodeport/image-20261217200439688.png"></a></p>
+<p><a href="#R-image-83321ad3116ab59daeab08b7b08beaef" class="lightbox-link"><img alt="image-20261217200439688" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/05-servicenodeport/image-20261217200439688.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-83321ad3116ab59daeab08b7b08beaef"><img alt="image-20261217200439688" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/05-servicenodeport/image-20261217200439688.png"></a></p>
 <blockquote>
 <ol>
 <li>重新配置spline-reticulator namespace 中现有的front-end Deployment，以公开现有容器nginx的端口80/tcp</li>
@@ -636,8 +636,8 @@
 
 <h1 id="06-pod优先级">06 Pod优先级</h1>
 
-<p><a href="#R-image-bf50843d92b5bffa9a7e06156776a1ed" class="lightbox-link"><img alt="image-20261217204406575" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/06-pod%E4%BC%98%E5%85%88%E7%BA%A7/image-20261217204406575.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-bf50843d92b5bffa9a7e06156776a1ed"><img alt="image-20261217204406575" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/06-pod%E4%BC%98%E5%85%88%E7%BA%A7/image-20261217204406575.png"></a></p>
+<p><a href="#R-image-f28e23491cb58854c00e2b025fb3423d" class="lightbox-link"><img alt="image-20261217204406575" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/06-pod%E4%BC%98%E5%85%88%E7%BA%A7/image-20261217204406575.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-f28e23491cb58854c00e2b025fb3423d"><img alt="image-20261217204406575" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/06-pod%E4%BC%98%E5%85%88%E7%BA%A7/image-20261217204406575.png"></a></p>
 <blockquote>
 <ol>
 <li>为用户工作负载创建一个名为high-priority的新PriorityClass，其值比用户定义的现有最高优先级类值小1</li>
@@ -703,8 +703,8 @@
 
 <h1 id="07-argo-cdhelm安装">07 Argo CD（Helm安装）</h1>
 
-<p><a href="#R-image-6cab32bec6bfb4587f8f17d3d1d1f422" class="lightbox-link"><img alt="image-20261217211531666" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/07-argo-cdhelm%E5%AE%89%E8%A3%85/image-20261217211531666.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-6cab32bec6bfb4587f8f17d3d1d1f422"><img alt="image-20261217211531666" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/07-argo-cdhelm%E5%AE%89%E8%A3%85/image-20261217211531666.png"></a></p>
+<p><a href="#R-image-320660c98baea28d3c451b972f0787ce" class="lightbox-link"><img alt="image-20261217211531666" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/07-argo-cdhelm%E5%AE%89%E8%A3%85/image-20261217211531666.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-320660c98baea28d3c451b972f0787ce"><img alt="image-20261217211531666" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/07-argo-cdhelm%E5%AE%89%E8%A3%85/image-20261217211531666.png"></a></p>
 <h2 id="解答步骤">解答步骤<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <h3 id="1登录答题节点">1、登录答题节点<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>ssh cka000007</span></span></code></pre></div>
@@ -745,8 +745,8 @@
 
 <h1 id="08-pvc">08 PVC</h1>
 
-<p><a href="#R-image-2511f6e4a74a37b0813e0eda962be2a7" class="lightbox-link"><img alt="image-20261217225500222" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/08-pvc/image-20261217225500222.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-2511f6e4a74a37b0813e0eda962be2a7"><img alt="image-20261217225500222" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/08-pvc/image-20261217225500222.png"></a></p>
+<p><a href="#R-image-a4aa9941b06c638b8f7153261ec49a0c" class="lightbox-link"><img alt="image-20261217225500222" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/08-pvc/image-20261217225500222.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-a4aa9941b06c638b8f7153261ec49a0c"><img alt="image-20261217225500222" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/08-pvc/image-20261217225500222.png"></a></p>
 <p>参考链接：<a href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/" rel="external">https://kubernetes.io/docs/concepts/storage/persistent-volumes/</a></p>
 <h2 id="解答步骤">解答步骤<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <h3 id="1登录答题节点">1、登录答题节点<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
@@ -844,8 +844,8 @@
 
 <h1 id="09-gateway-api迁移">09 Gateway API迁移</h1>
 
-<p><a href="#R-image-b92ecc0a0d05ab3e7cb1b1878addb806" class="lightbox-link"><img alt="image-20261217232249656" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/09-gateway-api%E8%BF%81%E7%A7%BB/image-20261217232249656.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-b92ecc0a0d05ab3e7cb1b1878addb806"><img alt="image-20261217232249656" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/09-gateway-api%E8%BF%81%E7%A7%BB/image-20261217232249656.png"></a></p>
+<p><a href="#R-image-e2553a555c5ccf53f1d3fdb99a50ede3" class="lightbox-link"><img alt="image-20261217232249656" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/09-gateway-api%E8%BF%81%E7%A7%BB/image-20261217232249656.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-e2553a555c5ccf53f1d3fdb99a50ede3"><img alt="image-20261217232249656" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/09-gateway-api%E8%BF%81%E7%A7%BB/image-20261217232249656.png"></a></p>
 <blockquote>
 <p>gateway.web.k8s.local</p>
 </blockquote>
@@ -873,8 +873,8 @@
 
 <h1 id="10-networkpolicy">10 NetworkPolicy</h1>
 
-<p><a href="#R-image-7822a9ef9325313523f4973952c9d695" class="lightbox-link"><img alt="image-20261218191205192" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/10-networkpolicy/image-20261218191205192.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-7822a9ef9325313523f4973952c9d695"><img alt="image-20261218191205192" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/10-networkpolicy/image-20261218191205192.png"></a></p>
+<p><a href="#R-image-8eea900fe7e8e6982e2bfdc674a0206f" class="lightbox-link"><img alt="image-20261218191205192" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/10-networkpolicy/image-20261218191205192.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-8eea900fe7e8e6982e2bfdc674a0206f"><img alt="image-20261218191205192" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/10-networkpolicy/image-20261218191205192.png"></a></p>
 <h2 id="解答步骤">解答步骤<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <h3 id="1登录答题节点">1、登录答题节点<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>ssh cka000010</span></span></code></pre></div>
@@ -1011,8 +1011,8 @@
 
 <h1 id="11-定制资源定义crd">11 定制资源定义CRD</h1>
 
-<p><a href="#R-image-9b8c8e65d109fda6d1b1931e14934328" class="lightbox-link"><img alt="image-20261218193318194" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/11-%E5%AE%9A%E5%88%B6%E8%B5%84%E6%BA%90%E5%AE%9A%E4%B9%89crd/image-20261218193318194.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-9b8c8e65d109fda6d1b1931e14934328"><img alt="image-20261218193318194" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/11-%E5%AE%9A%E5%88%B6%E8%B5%84%E6%BA%90%E5%AE%9A%E4%B9%89crd/image-20261218193318194.png"></a></p>
+<p><a href="#R-image-2738c6fba2414221ad73fc76e8341696" class="lightbox-link"><img alt="image-20261218193318194" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/11-%E5%AE%9A%E5%88%B6%E8%B5%84%E6%BA%90%E5%AE%9A%E4%B9%89crd/image-20261218193318194.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-2738c6fba2414221ad73fc76e8341696"><img alt="image-20261218193318194" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/11-%E5%AE%9A%E5%88%B6%E8%B5%84%E6%BA%90%E5%AE%9A%E4%B9%89crd/image-20261218193318194.png"></a></p>
 <h2 id="解答步骤">解答步骤<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <h3 id="1登录答题节点">1、登录答题节点<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>ssh cka000011</span></span></code></pre></div>
@@ -1097,8 +1097,8 @@
 
 <h1 id="12-configmap">12 ConfigMap</h1>
 
-<p><a href="#R-image-21ffc2f851adb36cc22e0a7492c0038d" class="lightbox-link"><img alt="image-20261218194540207" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/12-configmap/image-20261218194540207.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-21ffc2f851adb36cc22e0a7492c0038d"><img alt="image-20261218194540207" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/12-configmap/image-20261218194540207.png"></a></p>
+<p><a href="#R-image-3c65d7cd5c95a45050b230bcb68af2c6" class="lightbox-link"><img alt="image-20261218194540207" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/12-configmap/image-20261218194540207.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-3c65d7cd5c95a45050b230bcb68af2c6"><img alt="image-20261218194540207" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/12-configmap/image-20261218194540207.png"></a></p>
 <h2 id="解答步骤">解答步骤<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <h3 id="1登录答题节点">1、登录答题节点<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>ssh cka000012</span></span></code></pre></div>
@@ -1168,8 +1168,8 @@
 
 <h1 id="13-calino-cni-安装">13 Calino CNI 安装</h1>
 
-<p><a href="#R-image-e93796473065a199f9f3a48b0e58d372" class="lightbox-link"><img alt="image-20261218203653376" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/13-calico-cni%E5%AE%89%E8%A3%85/image-20261218203653376.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-e93796473065a199f9f3a48b0e58d372"><img alt="image-20261218203653376" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/13-calico-cni%E5%AE%89%E8%A3%85/image-20261218203653376.png"></a></p>
+<p><a href="#R-image-898af999a699c8033e0a34903d0d20aa" class="lightbox-link"><img alt="image-20261218203653376" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/13-calico-cni%E5%AE%89%E8%A3%85/image-20261218203653376.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-898af999a699c8033e0a34903d0d20aa"><img alt="image-20261218203653376" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/13-calico-cni%E5%AE%89%E8%A3%85/image-20261218203653376.png"></a></p>
 <p>参考链接：<a href="https://archive-os-3-28.netlify.app/calico/3.28/getting-started/kubernetes/quickstart/" rel="external">https://archive-os-3-28.netlify.app/calico/3.28/getting-started/kubernetes/quickstart/</a></p>
 <h2 id="解答步骤">解答步骤<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <h3 id="1登录答题节点">1、登录答题节点<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
@@ -1208,8 +1208,8 @@
 
 <h1 id="14-resources-cpu-和memory">14 resources cpu 和memory</h1>
 
-<p><a href="#R-image-a67ef3a14c035428eb5f1d1f99352a72" class="lightbox-link"><img alt="image-20261218220431376" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/14-resources-cpu-%E5%92%8Cmemory/image-20261218220431376.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-a67ef3a14c035428eb5f1d1f99352a72"><img alt="image-20261218220431376" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/14-resources-cpu-%E5%92%8Cmemory/image-20261218220431376.png"></a></p>
+<p><a href="#R-image-876a6bba9334595d0480dc6938ac4e08" class="lightbox-link"><img alt="image-20261218220431376" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/14-resources-cpu-%E5%92%8Cmemory/image-20261218220431376.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-876a6bba9334595d0480dc6938ac4e08"><img alt="image-20261218220431376" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/14-resources-cpu-%E5%92%8Cmemory/image-20261218220431376.png"></a></p>
 <h2 id="解答步骤">解答步骤<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <h3 id="1登录答题节点">1、登录答题节点<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>ssh cka000014</span></span></code></pre></div>
@@ -1335,8 +1335,8 @@
 
 <h1 id="15-etcd-修复">15 etcd 修复</h1>
 
-<p><a href="#R-image-f2bce9cd2760d42d9ddf805d7767b04b" class="lightbox-link"><img alt="image-20261218225644005" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/15-etcd-%E4%BF%AE%E5%A4%8D/image-20261218225644005.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-f2bce9cd2760d42d9ddf805d7767b04b"><img alt="image-20261218225644005" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/15-etcd-%E4%BF%AE%E5%A4%8D/image-20261218225644005.png"></a></p>
+<p><a href="#R-image-618083c2fb8f3bcd1af8abbdb78a317b" class="lightbox-link"><img alt="image-20261218225644005" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/15-etcd-%E4%BF%AE%E5%A4%8D/image-20261218225644005.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-618083c2fb8f3bcd1af8abbdb78a317b"><img alt="image-20261218225644005" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/15-etcd-%E4%BF%AE%E5%A4%8D/image-20261218225644005.png"></a></p>
 <h2 id="解答步骤">解答步骤<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <p>这个很难练习，其他账户无权限看root用户的配置文件，需要sudo提权。</p>
 <h3 id="1登录答题节点">1、登录答题节点<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
@@ -1379,8 +1379,8 @@
 
 <h1 id="16-cri-dockerd">16 cri dockerd</h1>
 
-<p><a href="#R-image-7d2baf3c5afcd9da6a80f71ecb58662f" class="lightbox-link"><img alt="image-20261219001109721" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/16-cri-dockerd/image-20261219001109721.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-7d2baf3c5afcd9da6a80f71ecb58662f"><img alt="image-20261219001109721" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/16-cri-dockerd/image-20261219001109721.png"></a></p>
+<p><a href="#R-image-b4afe398079a13a823edc6604164e4bc" class="lightbox-link"><img alt="image-20261219001109721" class="lazy lightbox figure-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/16-cri-dockerd/image-20261219001109721.png" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-b4afe398079a13a823edc6604164e4bc"><img alt="image-20261219001109721" class="lazy lightbox lightbox-image" loading="lazy" src="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/cka/16-cri-dockerd/image-20261219001109721.png"></a></p>
 <h2 id="解答步骤">解答步骤<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <h3 id="1登录答题节点">1、登录答题节点<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <div class="highlight actionbar-wrapper" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>ssh cka000016</span></span></code></pre></div>
@@ -1431,9 +1431,9 @@
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797822089"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797822089" defer></script>
-    <script src="/js/theme.min.js?1797822089" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797873698"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797873698" defer></script>
+    <script src="/js/theme.min.js?1797873698" defer></script>
 
 <style>
     .highlight {

@@ -23,27 +23,27 @@
     <title>04、K8S安全管理进阶 :: 暮鼓晨钟</title>
     <link href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E8%BF%9B%E9%98%B6/04-%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/index.xml" rel="alternate" type="application/rss+xml" title="04、K8S安全管理进阶 :: 暮鼓晨钟">
     <link href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E8%BF%9B%E9%98%B6/04-%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/index.print.html" rel="alternate" type="text/html" title="04、K8S安全管理进阶 :: 暮鼓晨钟">
-    <link href="/images/favicon.png?1797822089" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1797822089" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1797822089" defer></script>
-    <script src="/js/search-lunr.min.js?1797822089" defer></script>
-    <script src="/js/search.min.js?1797822089" defer></script>
+    <link href="/images/favicon.png?1797873698" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797873698" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797873698" defer></script>
+    <script src="/js/search-lunr.min.js?1797873698" defer></script>
+    <script src="/js/search.min.js?1797873698" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1797822089";
+      window.relearn.index_js_url="/searchindex.en.js?1797873698";
     </script>
-    <script src="/js/lunr/lunr.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1797822089" defer></script>
-    <script src="/js/lunr/lunr.zh.min.js?1797822089" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797873698" defer></script>
+    <script src="/js/lunr/lunr.zh.min.js?1797873698" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['zh'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797822089" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797822089" rel="stylesheet">
-    <link href="/css/theme.min.css?1797822089" rel="stylesheet">
-    <link href="/css/format-html.min.css?1797822089" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797873698" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797873698" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797873698" rel="stylesheet">
+    <link href="/css/theme.min.css?1797873698" rel="stylesheet">
+    <link href="/css/format-html.min.css?1797873698" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -92,7 +92,7 @@
       window.relearn.initVariant();
       window.relearn.markVariant();
     </script>
-    <link href="/css/custom.css?1797822089" rel="stylesheet">
+    <link href="/css/custom.css?1797873698" rel="stylesheet">
   </head>
   <body class="mobile-support html" data-origin="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E8%BF%9B%E9%98%B6/04-%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86/index.html">
     <div id="R-body" class="default-animation">
@@ -159,21 +159,21 @@
 <h1 id="04k8s安全管理进阶">04、K8S安全管理进阶</h1>
 
 <h2 id="k8s-的默认-serviceaccount-机制和投射卷projected-volume">K8s 的默认 ServiceAccount 机制和投射卷（Projected Volume）<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
-<div class="tab-panel" data-tab-group="R-tabs-1bfd2be976edb7417fb80df79a384864">
+<div class="tab-panel" data-tab-group="R-tabs-087159f01dc007757d95398928847aa2">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-36b83aed9ceb8cffe7ef52272e3d9f8a" aria-expanded="true"
+      aria-controls="R-tab-id-6b6c42323721963655fa4f8329908274" aria-expanded="true"
       data-tab-item="R-tab-082a0d0604708296cc9329c5090c3397"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-1bfd2be976edb7417fb80df79a384864','R-tab-082a0d0604708296cc9329c5090c3397')"
+      onclick="switchTab('R-tabs-087159f01dc007757d95398928847aa2','R-tab-082a0d0604708296cc9329c5090c3397')"
     >
       <span class="tab-nav-text">使用默认SA创建POD</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-36b83aed9ceb8cffe7ef52272e3d9f8a"
+      id="R-tab-id-6b6c42323721963655fa4f8329908274"
       data-tab-item="R-tab-082a0d0604708296cc9329c5090c3397"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -188,21 +188,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-7c7fc80cf3393e8819bec563be0a8bb6">
+</div><div class="tab-panel" data-tab-group="R-tabs-56f4063e8a74c5beb895426d8ecf45d9">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-9b3cf01dc8b5a443ae98ee74465239d5" aria-expanded="true"
+      aria-controls="R-tab-id-0100b573e429c71bc43417012e1ebc06" aria-expanded="true"
       data-tab-item="R-tab-65b5b84ea5f659c38f4eaf3dfcb08063"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-7c7fc80cf3393e8819bec563be0a8bb6','R-tab-65b5b84ea5f659c38f4eaf3dfcb08063')"
+      onclick="switchTab('R-tabs-56f4063e8a74c5beb895426d8ecf45d9','R-tab-65b5b84ea5f659c38f4eaf3dfcb08063')"
     >
       <span class="tab-nav-text">POD 信息</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-9b3cf01dc8b5a443ae98ee74465239d5"
+      id="R-tab-id-0100b573e429c71bc43417012e1ebc06"
       data-tab-item="R-tab-65b5b84ea5f659c38f4eaf3dfcb08063"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -244,21 +244,21 @@
 <li>token 自动轮换（无需手动管理）</li>
 <li>减少持久化 Secret 的数量</li>
 </ul>
-<div class="tab-panel" data-tab-group="R-tabs-19d67a69b537b8d918a206df6609b705">
+<div class="tab-panel" data-tab-group="R-tabs-b34a32b27b66e2c764f6f8cbb945c917">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-c8b31a1f40faa7059bcc77434caf3ce3" aria-expanded="true"
+      aria-controls="R-tab-id-0234a03d13c06c7315b0d6e08296d4c9" aria-expanded="true"
       data-tab-item="R-tab-4f0e41a6e52ac2d379bb6da218cfc3b9"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-19d67a69b537b8d918a206df6609b705','R-tab-4f0e41a6e52ac2d379bb6da218cfc3b9')"
+      onclick="switchTab('R-tabs-b34a32b27b66e2c764f6f8cbb945c917','R-tab-4f0e41a6e52ac2d379bb6da218cfc3b9')"
     >
       <span class="tab-nav-text">创建 POD 完整工作流程</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-c8b31a1f40faa7059bcc77434caf3ce3"
+      id="R-tab-id-0234a03d13c06c7315b0d6e08296d4c9"
       data-tab-item="R-tab-4f0e41a6e52ac2d379bb6da218cfc3b9"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -287,21 +287,21 @@
     </div>
   </div>
 </div><h2 id="自定义sa创建pod流程">自定义SA创建POD流程<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
-<div class="tab-panel" data-tab-group="R-tabs-787ff3393842fbb9a3d2896a9206bab8">
+<div class="tab-panel" data-tab-group="R-tabs-387c5c26135d74896876898faac51f7f">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-85837143479b71ec5cde1d07d8255d5b" aria-expanded="true"
+      aria-controls="R-tab-id-88ca30d187dc1967fbd3bb493f6d0e8d" aria-expanded="true"
       data-tab-item="R-tab-0f01598d882fb43a526a7bf110f2fb6e"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-787ff3393842fbb9a3d2896a9206bab8','R-tab-0f01598d882fb43a526a7bf110f2fb6e')"
+      onclick="switchTab('R-tabs-387c5c26135d74896876898faac51f7f','R-tab-0f01598d882fb43a526a7bf110f2fb6e')"
     >
       <span class="tab-nav-text">创建 POD 脚本</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-85837143479b71ec5cde1d07d8255d5b"
+      id="R-tab-id-88ca30d187dc1967fbd3bb493f6d0e8d"
       data-tab-item="R-tab-0f01598d882fb43a526a7bf110f2fb6e"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -322,21 +322,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-01c8fdd593449e973f97558802afb9ea">
+</div><div class="tab-panel" data-tab-group="R-tabs-6faebfa1119dd1b1fe805ef9d1efe7b1">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-ab15e6be8b57cad2e2ec84ced7bd971c" aria-expanded="true"
+      aria-controls="R-tab-id-880b1daa71bf1dc8b7141bce60f2a9ea" aria-expanded="true"
       data-tab-item="R-tab-0ef8cc5edddb46ecc6dff903522ac186"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-01c8fdd593449e973f97558802afb9ea','R-tab-0ef8cc5edddb46ecc6dff903522ac186')"
+      onclick="switchTab('R-tabs-6faebfa1119dd1b1fe805ef9d1efe7b1','R-tab-0ef8cc5edddb46ecc6dff903522ac186')"
     >
       <span class="tab-nav-text">自定义SA POD 信息</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-ab15e6be8b57cad2e2ec84ced7bd971c"
+      id="R-tab-id-880b1daa71bf1dc8b7141bce60f2a9ea"
       data-tab-item="R-tab-0ef8cc5edddb46ecc6dff903522ac186"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -364,21 +364,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-223b1729561f4abc88e1ef10b3fa58c9">
+</div><div class="tab-panel" data-tab-group="R-tabs-990552ee0a1fcbf08926220319ed54e1">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-36fc048f0f2e4826d4a06b883b280ff2" aria-expanded="true"
+      aria-controls="R-tab-id-d925e427495b7ec2b702e5256abaf4c0" aria-expanded="true"
       data-tab-item="R-tab-089d193d22bda72808b33a7fdcc1772c"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-223b1729561f4abc88e1ef10b3fa58c9','R-tab-089d193d22bda72808b33a7fdcc1772c')"
+      onclick="switchTab('R-tabs-990552ee0a1fcbf08926220319ed54e1','R-tab-089d193d22bda72808b33a7fdcc1772c')"
     >
       <span class="tab-nav-text">完整创建流程时序图</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-36fc048f0f2e4826d4a06b883b280ff2"
+      id="R-tab-id-d925e427495b7ec2b702e5256abaf4c0"
       data-tab-item="R-tab-089d193d22bda72808b33a7fdcc1772c"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -417,21 +417,21 @@
   </div>
 </div><h2 id="k8s-configmap-的-namespace-作用域和投射卷的设计机制">K8s ConfigMap 的 namespace 作用域和投射卷的设计机制<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="复制链接到剪贴板"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <p>每个 namespace 都有自己的 <code>kube-root-ca.crt</code> ConfigMap，不是使用 default namespace 的。</p>
-<div class="tab-panel" data-tab-group="R-tabs-c0a2f3afa63f3cf6e529fc483a886d11">
+<div class="tab-panel" data-tab-group="R-tabs-d10fa9024d8a57939ced76782f19449d">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-d6a5c5560e49e6efe53344b9b3a0a90e" aria-expanded="true"
+      aria-controls="R-tab-id-2f517b0231de60ba4a19f18d57646fd6" aria-expanded="true"
       data-tab-item="R-tab-73128cb52d537f9c6cf00a78662f518a"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-c0a2f3afa63f3cf6e529fc483a886d11','R-tab-73128cb52d537f9c6cf00a78662f518a')"
+      onclick="switchTab('R-tabs-d10fa9024d8a57939ced76782f19449d','R-tab-73128cb52d537f9c6cf00a78662f518a')"
     >
       <span class="tab-nav-text">自定义命名空间下创建 POD 脚本</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-d6a5c5560e49e6efe53344b9b3a0a90e"
+      id="R-tab-id-2f517b0231de60ba4a19f18d57646fd6"
       data-tab-item="R-tab-73128cb52d537f9c6cf00a78662f518a"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -459,21 +459,21 @@
       </div>
     </div>
   </div>
-</div><div class="tab-panel" data-tab-group="R-tabs-98f64c4b748f4a6afd052f5399f68baa">
+</div><div class="tab-panel" data-tab-group="R-tabs-230ecd9f4bd4533a99944a62dd00ec23">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <button
-      aria-controls="R-tab-id-21a16cb588e27a8acfd64f52ed5d59a8" aria-expanded="true"
+      aria-controls="R-tab-id-dc7139d208b392e11f588efc27e8fa90" aria-expanded="true"
       data-tab-item="R-tab-dd88ab5b3af3e6be0ea4c6e3303862c6"
       class="tab-nav-button tab-panel-style cstyle initial active" tabindex="-1"
-      onclick="switchTab('R-tabs-98f64c4b748f4a6afd052f5399f68baa','R-tab-dd88ab5b3af3e6be0ea4c6e3303862c6')"
+      onclick="switchTab('R-tabs-230ecd9f4bd4533a99944a62dd00ec23','R-tab-dd88ab5b3af3e6be0ea4c6e3303862c6')"
     >
       <span class="tab-nav-text">创建流程图</span>
     </button>
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-21a16cb588e27a8acfd64f52ed5d59a8"
+      id="R-tab-id-dc7139d208b392e11f588efc27e8fa90"
       data-tab-item="R-tab-dd88ab5b3af3e6be0ea4c6e3303862c6"
       class="tab-content tab-panel-style cstyle initial active">
       <div class="tab-content-text">
@@ -742,7 +742,8 @@
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/index.html"><input type="checkbox" id="R-section-010f3e768883594656fae8916aa83415" aria-controls="R-subsections-010f3e768883594656fae8916aa83415"><label for="R-section-010f3e768883594656fae8916aa83415"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">子菜单08、K8S调度管理</span></label><a class="padding default-animation" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/index.html">08、K8S调度管理<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-010f3e768883594656fae8916aa83415" class="collapsible-menu">
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/gatewayapi/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/gatewayapi/index.html">08、K8S调度管理之gatewayAPI<i class="fa-fw fas fa-check read-icon"></i></a></li>
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/%E9%83%A8%E7%BD%B2ingress-nginx/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/08-k8s%E8%B0%83%E5%BA%A6%E7%AE%A1%E7%90%86/%E9%83%A8%E7%BD%B2ingress-nginx/index.html">08、K8S调度管理之部署ingress-nginx<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/index.html">09、K8S集群管理<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/index.html"><input type="checkbox" id="R-section-b710e60ceb4fa69ec35de23353bc3593" aria-controls="R-subsections-b710e60ceb4fa69ec35de23353bc3593"><label for="R-section-b710e60ceb4fa69ec35de23353bc3593"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">子菜单09、K8S集群管理</span></label><a class="padding default-animation" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/index.html">09、K8S集群管理<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-b710e60ceb4fa69ec35de23353bc3593" class="collapsible-menu">
+            <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/etcd/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/09-k8s%E9%9B%86%E7%BE%A4%E7%AE%A1%E7%90%86/etcd/index.html">09、K8S集群管理之ETCD<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/index.html"><input type="checkbox" id="R-section-dc65a9357db8aa78d6e5f4212738bd40" aria-controls="R-subsections-dc65a9357db8aa78d6e5f4212738bd40"><label for="R-section-dc65a9357db8aa78d6e5f4212738bd40"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">子菜单kubernetes 常用命令及脚本</span></label><a class="padding default-animation" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/index.html">kubernetes 常用命令及脚本<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-dc65a9357db8aa78d6e5f4212738bd40" class="collapsible-menu">
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/nsenter/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/nsenter/index.html">nsenter 命令<i class="fa-fw fas fa-check read-icon"></i></a></li>
             <li class="" data-nav-id="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/%E5%AE%B9%E5%99%A8%E5%86%85%E5%B7%A5%E5%85%B7%E5%AE%89%E8%A3%85/index.html"><a class="padding" href="/%E6%8A%80%E6%9C%AF%E6%8A%80%E8%83%BD/kubernetes/%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%8F%8A%E8%84%9A%E6%9C%AC/%E5%AE%B9%E5%99%A8%E5%86%85%E5%B7%A5%E5%85%B7%E5%AE%89%E8%A3%85/index.html">容器内工具安装<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li></ul></li>
@@ -872,9 +873,9 @@
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797822089"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797822089" defer></script>
-    <script src="/js/theme.min.js?1797822089" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797873698"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797873698" defer></script>
+    <script src="/js/theme.min.js?1797873698" defer></script>
 
 <style>
     .highlight {
